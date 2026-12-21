@@ -24,7 +24,7 @@
         "subjective_likability",
         "long_horizon_relationship_quality"
       ],
-      "notes": "Use for role-identification/evaluator calibration only; preserve dataset attribution and split provenance."
+      "notes": "CC BY 4.0. Hugging Face card exposes one train split with Drama, Expertise, Literary subsets (28,565 total). It is a role-identification multiple-choice task; published human accuracy is 90.8%. No held-out test split is exposed on the dataset card, so local runs should be labeled exploratory/subset evaluation, not a clean held-out benchmark."
     },
     {
       "id": "PersonaLens",
@@ -45,7 +45,7 @@
         "newly_recruited_human_participant_counts",
         "DragonGirl_cuteness_population_claim"
       ],
-      "notes": "1,500 profiles and 111 tasks; user/judge agents are model-based simulations, not 1,500 recruited people. Check non-commercial restrictions before any reuse or redistribution."
+      "notes": "Dataset card lists CC BY-NC 4.0. Profiles contain demographic fields including age, gender, marital status, ethnicity, religion, and country of residence/birth. Do not ingest those fields for this project; if used, minimize to task-relevant preferences and verify the non-commercial license against intended use."
     },
     {
       "id": "REMP",
@@ -54,7 +54,7 @@
         "zh",
         "en"
       ],
-      "license": "UNVERIFIED",
+      "license": "NO_LICENSE_FILE_FOUND",
       "url": "https://github.com/DreamFragrance/REMP",
       "paper": "https://aclanthology.org/2026.findings-emnlp.602/",
       "constructs": [
@@ -66,7 +66,7 @@
       "not_valid_for": [
         "likability_population_claim"
       ],
-      "notes": "Use published protocol as methodological reference; do not redistribute dataset artifacts until license and underlying source rights are verified."
+      "notes": "Public repository has README, data and code but no LICENSE file at repository root. Treat contents as all-rights-reserved by default; cite the paper and use only the published method as inspiration. Do not download, modify, or redistribute benchmark data/code unless rights-holder permission or a clear license is obtained."
     },
     {
       "id": "Persona-Chat",
