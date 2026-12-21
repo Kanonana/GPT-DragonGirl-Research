@@ -1,6 +1,6 @@
 """Multi-turn conversation orchestration with explicit state transitions."""
 from __future__ import annotations
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 from typing import Any
 from .context_state import ContextState
 from .feedback import BoundedFeedbackAdapter, FeedbackEvent, StyleState
@@ -21,6 +21,8 @@ class TurnRecord:
     input_tokens: int | None = None
     output_tokens: int | None = None
     request_id: str | None = None
+    context_state: dict[str, Any] | None = None
+    style_state: dict[str, float] | None = None
 
 
 @dataclass
@@ -76,6 +78,8 @@ class ConversationSession:
             input_tokens=result.input_tokens,
             output_tokens=result.output_tokens,
             request_id=result.request_id,
+            context_state=self.context.to_dict(),
+            style_state=asdict(self.style),
         )
         self.records.append(record)
         return record
