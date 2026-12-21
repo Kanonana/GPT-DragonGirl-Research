@@ -185,6 +185,7 @@ def main():
                         "latency_ms": turn.latency_ms,
                         "input_tokens": turn.input_tokens,
                         "output_tokens": turn.output_tokens,
+                        "finish_reason": turn.finish_reason,
                         "request_id": turn.request_id,
                         "context_state": turn.context_state,
                         "style_state": turn.style_state,
