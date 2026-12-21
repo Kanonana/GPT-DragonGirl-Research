@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PersonaLab Evidence Record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "evidence_stream",
+    "source_id",
+    "construct",
+    "created_at_utc"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "evidence_stream": {
+      "enum": [
+        "BENCH",
+        "EXP",
+        "CASE"
+      ]
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "dataset_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "split": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sample_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "condition_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "persona_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "context_schema_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "construct": {
+      "type": "string"
+    },
+    "score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "score_scale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "annotator_type": {
+      "enum": [
+        "published_human",
+        "project_human",
+        "llm_judge",
+        "automatic_metric",
+        "single_user_case",
+        "not_applicable"
+      ]
+    },
+    "consent_status": {
+      "enum": [
+        "not_applicable_public_dataset",
+        "consented",
+        "not_collected",
+        "unknown"
+      ]
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_stream": {
+            "const": "BENCH"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "annotator_type": {
+            "enum": [
+              "published_human",
+              "llm_judge",
+              "automatic_metric",
+              "not_applicable"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_stream": {
+            "const": "CASE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "annotator_type": {
+            "const": "single_user_case"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_stream": {
+            "const": "EXP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "condition_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}
