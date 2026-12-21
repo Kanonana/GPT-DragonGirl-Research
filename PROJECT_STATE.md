@@ -13,8 +13,8 @@
 
 - **状态更新时间：** 2026-12-21
 - **核对分支：** main
-- **核对时最新提交：** `c36b388b0795708d28f68bc229134c76a80b00a6`
-- **最新提交说明：** `paper: publish formatted v2.1 PDF`
+- **核对时最新提交：** `8d1c096d07f321b4bb0f5aee77a4b483e589985a`
+- **最新提交说明：** `docs: make dragon-girl profile render reliably in GitHub HTML table`
 - **当前论文基线：** `manuscript/dragongirl-science-v2.1.md`
 - **论文状态：** Markdown 内容终稿；PDF 已成功构建并发布至 `manuscript/dragongirl-science-v2.1.pdf`，构建编号 `50749953795`；仍可按需进行视觉精修。
 
@@ -90,3 +90,10 @@ Manuscript validation workflow run `50736721066` 已成功。其范围是文稿�
 ## 9. 第二轮仓库整理
 
 移除六份过时稿件或检查清单，历史链接见 `manuscript/HISTORY.md`。正式 Markdown 与 PDF 统一为小写连字符命名；保留 v1.3/v1.5 审计依赖、实验代码和记录。清理前基线：864592decc5229cab951bb9b4389b5991ae257bb。
+
+## 10. README 白龙娘视觉升级（2026-12-21）
+
+- README 添加白龙娘角色画廊、角色介绍、研究历程、常见问题；保留科研数据及论文导航。
+- 白龙娘图片使用 `lmy414/ai-chan-sheets` 原仓库远程图片链接，没有复制图片到本仓库。
+- 图像注明原始角色版权 ZipZipPipe、补全作品 lmy414 和适用 CC BY-NC-SA 4.0 的范围；未把形象描述为 OpenAI 官方角色。
+- 仅修改 README 与项目状态，不改变已发布 v2.1 论文、实验与 PDF。
