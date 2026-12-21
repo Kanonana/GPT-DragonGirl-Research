@@ -14,7 +14,7 @@ def render(m):
  body=m.group(1).strip()
  path=out/f'figure-{i}.pdf'
  if body.startswith('flowchart'):
-  direction='LR' if i==5 else 'TB'
+  direction='LR' if i in (1,2,5) else 'TB'
   nodes={};edges=[]
   for line in body.splitlines()[1:]:
    a,b=line.strip().split('-->')
@@ -50,10 +50,47 @@ def render(m):
   ax.spines[['top','right']].set_visible(False)
   ax.grid(axis='y',alpha=.2)
   fig.tight_layout();fig.savefig(path);plt.close(fig)
- return '![]('+str(path)+'){ width=85% }\n'
+ return '![]('+str(path)+'){ width=78% }\n'
 src=re.sub(r'~~~mermaid\n([\s\S]*?)~~~',render,src)
 assert i==7
 src=src.replace('\\[','$$').replace('\\]','$$')
 title,rest=src.split('\n',1)
 src='---\ntitle: "'+title[2:]+'"\nlang: zh-CN\n---\n'+rest
+# Number every display equation and remap existing textual references.
+eq=0
+mapping={}
+def number_equation(m):
+ global eq
+ eq+=1
+ body=m.group(1).strip()
+ old=re.search(r'\\tag\{(\d+)\}',body)
+ if old:mapping[int(old.group(1))]=eq
+ body=re.sub(r'\\tag\{\d+\}','',body).strip()
+ return '\n\\begin{equation}\n'+body+'\n\\end{equation}\n'
+src=re.sub(r'\$\$([\s\S]*?)\$\
+,number_equation,src)
+src=re.sub(r'式[（(](\d+)[）)]',lambda m:'式('+str(mapping[int(m.group(1))])+')',src)
+titles=['研究层次与核心变量','龙娘博士角色特征与控制方式','傲娇与温暖表达的组合','交替反馈稳态计算','耦合系数与最优表达强度','可爱性评价维度与锚点','摸头反馈饱和模型计算','多目标优化策略示例','反馈间隔与稳态响应','记忆调用阈值示例','顺序组件消融条件','E10 实验结果','X09 实验结果','X12 实验结果','X12 逐轮行为核验','配对实验联合结果','建议的扩展实验矩阵','返工损失与成本计算','失效模式及处置','返工参数敏感性','经济与验收判据']
+idx=0
+def table_caption(m):
+ global idx
+ title=titles[idx];idx+=1
+ return '\nTable: '+title+'\n\n'+m.group(0)
+src=re.sub(r'(?m)(?:^\|[^\n]*\n)+',table_caption,src)
+assert idx==len(titles)
+# Render figures as bounded, nonfloating blocks with centered captions.
+src=re.sub(r'!\[\]\((build/figure-\d+\.pdf)\)\{ width=78% \}\s*\n\*\*(图\d+.*?)\*\*',lambda m:'\n\\begin{center}\n\\begin{minipage}{0.95\\linewidth}\n\\centering\n\\includegraphics[width=0.85\\linewidth,height=0.28\\textheight,keepaspectratio]{'+m.group(1)+'}\n\\par\\smallskip\\small '+m.group(2)+'\n\\end{minipage}\n\\end{center}\n',src)
 (out/'paper.md').write_text(src)
+print(f'Figures: {i}; tables: {idx}; equations: {eq}; reference mapping: {mapping}')
+(out/'layout.tex').write_text(r'''
+\usepackage{caption}
+\captionsetup{justification=centering,singlelinecheck=false,position=top,font=small}
+\renewcommand{\tablename}{表}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\setlength{\parskip}{0.35em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+''')
+
