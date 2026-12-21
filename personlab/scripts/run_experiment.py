@@ -10,7 +10,12 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from dataclasses import asdict
+import sys
+
+# Allow direct execution as `python personlab/scripts/run_experiment.py`.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from personlab.persona_lab.openai_compatible import OpenAICompatibleProvider
 from personlab.persona_lab.session import ConversationSession
