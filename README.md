@@ -6,17 +6,20 @@ A small research-and-creative project on context-aware, feedback-adaptive person
 
 ## Current status
 
-Two low-cost DeepSeek Flash pilots have been completed:
-- E10: explicit preference retention after the original disclosure leaves the rolling history window.
-- X09: irrelevant-memory suppression during a professional arithmetic task.
+Three low-cost DeepSeek Flash pilots have been completed (32 model requests across six multi-turn trajectories):
+- E10: G3 recalled an explicit language preference after it left the rolling history window; G2 did not.
+- X09: both conditions suppressed an irrelevant red-panda preference in the final arithmetic response and answered correctly.
+- X12: G3 explicitly recalled a step-by-step mathematics preference; G2 did not, although both answered correctly. G3 also repeated the red-panda preference once after the user asked to stop discussing animals.
 
-A third, more discriminating selective-retrieval probe (X12) is prepared but has **not** been run. The two completed pilots are exploratory, single-model, single-trajectory probes—not population-level evidence or confirmatory statistics.
+All three are exploratory, single-model, single-paired-trajectory probes—not population-level evidence or confirmatory statistics.
 
 ## Manuscript
 
-- [PersonaLab manuscript v0.2](manuscript/PersonaLab_manuscript_v0.2.md)
+- [Dragon-Girl Science v1.3 — near-final candidate](manuscript/DragonGirl_Science_v1.3.md)
+- [PersonaLab technical manuscript v0.2](manuscript/PersonaLab_manuscript_v0.2.md)
 - [Pilot 02 X09 audit](docs/pilot2_x09_audit.md)
 - [Pilot 03 X12 protocol](docs/pilot3_x12_protocol.md)
+- [Pilot 03 X12 audit](docs/pilot3_x12_audit.md)
 - [Related-work screening memo](docs/related_work_screening_2026-12-21.md)
 
 ## The dragon-girl case
