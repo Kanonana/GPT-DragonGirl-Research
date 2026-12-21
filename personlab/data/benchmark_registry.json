@@ -83,7 +83,7 @@
       "not_valid_for": [
         "subjective_cuteness"
       ],
-      "notes": "Verify upstream terms and exact source version before use."
+      "notes": "Candidate only. Verify the upstream ParlAI dataset card and exact version/license before use."
     },
     {
       "id": "HUMAINE",
@@ -109,7 +109,6 @@
       ],
       "license": "UNVERIFIED",
       "url": "https://huggingface.co/datasets/HuaLingzz/ThinkPersona",
-      "paper": "https://aclanthology.org/2026.acl-long.XXX/",
       "constructs": [
         "persona_grounded_qa",
         "persona_knowledge_consistency"
@@ -117,7 +116,7 @@
       "not_valid_for": [
         "human_likability"
       ],
-      "notes": "Verify canonical paper metadata and license before inclusion."
+      "notes": "Dataset card reports 1,201 personas and 23,401 QRA samples. Verify canonical ACL 2026 paper record and license before inclusion."
     }
   ]
 }
