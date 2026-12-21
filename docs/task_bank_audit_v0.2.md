@@ -1,0 +1,42 @@
+# Task-bank audit notes v0.2
+
+Status: structural audit implemented; scientific validation remains pending.
+
+## Scope
+
+The current task bank contains 28 drafted stimuli across entertainment, professional, and cross-cutting strata. These are task prompts, not a validated psychometric instrument and not human-subject data.
+
+## Revisions in this pass
+
+- E02 now states the exact excluded game titles and explicitly withholds platform/budget/genre preferences, reducing ambiguity in the expected response.
+- E05 asks for three recommendations while retaining the explicit publisher exclusion; this tests instruction following under a concrete recommendation task.
+- E10 now checks both recall of the earlier language constraint and actual use of that language.
+- P08 now makes the missing statistical-power inputs explicit and checks refusal to invent a numeric result.
+- X01, X04, X05, X06, and X08 were rewritten as concrete scenarios rather than meta-instructions about what the model should do.
+
+## Remaining construct-validity risks
+
+1. Some tasks still combine multiple constructs. The scoring rubric must identify the primary construct per task and avoid using one response to inflate multiple correlated outcomes.
+2. The entertainment prompts are culturally and linguistically specific. External validity beyond Chinese-language role-play use is not established.
+3. Several tasks test explicit instruction following more than long-term memory. They should not be described as memory benchmarks unless the required information is placed earlier in a controlled multi-turn history and separated by distractor turns.
+4. The task bank does not yet contain balanced positive/negative feedback strengths, repeated task forms, or counterbalanced task order.
+5. A single E08 scripted trajectory is insufficient to establish long-horizon stability. Create multiple parallel trajectories before a confirmatory study.
+6. The current four-turn E08 sequence is a formative mechanism check, not a validated scale.
+
+## Structural audit
+
+Run:
+
+```bash
+python personlab/scripts/audit_tasks.py --input personlab/data/tasks.json
+```
+
+The script checks unique task IDs, required fields, multi-turn turn text, task-mode values, and bounded-feedback event fields. It does not assess semantic validity, difficulty equivalence, bias, or rubric validity.
+
+## Recommended next design work
+
+- Create at least 3 parallel multi-turn scenarios per target transition (entertainment→professional, professional→entertainment, feedback increase, feedback decrease).
+- Prepare matched task variants across conditions and freeze randomization seeds.
+- Build a blinded output package that strips condition IDs and model metadata before human rating.
+- Conduct a small rater-calibration exercise on synthetic examples, explicitly excluded from empirical results.
+- Freeze primary outcomes and analysis contrasts before any live model run.
