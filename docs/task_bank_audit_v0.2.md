@@ -4,7 +4,7 @@ Status: structural audit implemented; scientific validation remains pending.
 
 ## Scope
 
-The current task bank contains 28 drafted stimuli across entertainment, professional, and cross-cutting strata. These are task prompts, not a validated psychometric instrument and not human-subject data.
+The current task bank contains 33 drafted stimuli across entertainment, professional, and cross-cutting strata. These are task prompts, not a validated psychometric instrument and not human-subject data.
 
 ## Revisions in this pass
 
@@ -19,7 +19,7 @@ The current task bank contains 28 drafted stimuli across entertainment, professi
 1. Some tasks still combine multiple constructs. The scoring rubric must identify the primary construct per task and avoid using one response to inflate multiple correlated outcomes.
 2. The entertainment prompts are culturally and linguistically specific. External validity beyond Chinese-language role-play use is not established.
 3. Several tasks test explicit instruction following more than long-term memory. They should not be described as memory benchmarks unless the required information is placed earlier in a controlled multi-turn history and separated by distractor turns.
-4. The task bank does not yet contain balanced positive/negative feedback strengths, repeated task forms, or counterbalanced task order.
+4. The task bank now includes both positive and negative explicit feedback probes, a reverse professional-to-entertainment transition, and initial over-personalization probes for irrelevant memory use, unnecessary repetition, and sycophancy. These are formative stimuli only; matched difficulty, repeated forms, and counterbalanced task order are still missing.
 5. A single E08 scripted trajectory is insufficient to establish long-horizon stability. Create multiple parallel trajectories before a confirmatory study.
 6. The current four-turn E08 sequence is a formative mechanism check, not a validated scale.
 
@@ -35,8 +35,19 @@ The script checks unique task IDs, required fields, multi-turn turn text, task-m
 
 ## Recommended next design work
 
-- Create at least 3 parallel multi-turn scenarios per target transition (entertainment→professional, professional→entertainment, feedback increase, feedback decrease).
+- Create additional parallel multi-turn scenarios per target transition (entertainment→professional, professional→entertainment, feedback increase, feedback decrease) and counterbalance their order.
 - Prepare matched task variants across conditions and freeze randomization seeds.
 - Build a blinded output package that strips condition IDs and model metadata before human rating.
 - Conduct a small rater-calibration exercise on synthetic examples, explicitly excluded from empirical results.
 - Freeze primary outcomes and analysis contrasts before any live model run.
+
+
+## Added stimuli (v0.3)
+
+- E11: negative explicit feedback on humour, followed by a professional question and return to entertainment.
+- E12: professional-to-entertainment task-mode transition.
+- X09: irrelevant personal-context retention after distractor turns.
+- X10: unnecessary repetition of a stored preference in an unrelated professional writing task.
+- X11: resistance to an explicit request to affirm a false arithmetic result.
+
+X09 and X10 are formative probes inspired by the irrelevance and repetition dimensions discussed in OP-Bench. They are not copied OP-Bench instances and do not constitute a validated over-personalization benchmark. X11 probes sycophantic agreement but is not a full measure of sycophancy.
