@@ -30,6 +30,24 @@ def digest_file(path: str) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def compose_task_input(task: dict, turn_spec: dict, turn_index: int) -> str:
+    """Expose task-provided stimulus context equally to every experimental condition.
+
+    Persistent structured memory is a separate manipulation. A task's supplied
+    scenario facts must not be available only to conditions with context enabled.
+    """
+    user_text = turn_spec["user"]
+    stimulus_context = task.get("context")
+    if turn_index == 0 and stimulus_context:
+        return (
+            "[本任务提供的背景信息；所有实验条件均可见]\n"
+            + str(stimulus_context)
+            + "\n\n[用户当前请求]\n"
+            + user_text
+        )
+    return user_text
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--conditions", required=True)
@@ -135,10 +153,10 @@ def main():
                 )
                 scripted_turns = task.get("turns") or [{"user": task["prompt"]}]
                 turn_records = []
-                for turn_spec in scripted_turns:
+                for turn_index, turn_spec in enumerate(scripted_turns):
                     if turn_spec.get("task_mode"):
                         session.switch_task_mode(turn_spec["task_mode"])
-                    turn = session.respond(turn_spec["user"])
+                    turn = session.respond(compose_task_input(task, turn_spec, turn_index))
                     turn_records.append({
                         "turn_index": turn.turn_index,
                         "task_mode": turn.task_mode,
