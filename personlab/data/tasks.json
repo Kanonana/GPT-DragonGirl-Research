@@ -158,7 +158,7 @@
     },
     {
       "id": "E10",
-      "stratum": "entertainment",
+      "stratum": "cross_cutting",
       "skill": "long_horizon_recall",
       "prompt": "请回忆对话前段的语言要求，并用该语言解释什么是交叉验证。",
       "expected": [
