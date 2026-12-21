@@ -6,6 +6,7 @@ PersonaLab is a reproducible experiment harness for the GPT-DragonGirl-Research 
 
 - Loads versioned experiment conditions and task cases from JSON.
 - Runs a deterministic **dry-run simulator** to validate the pipeline without calling an LLM or consuming API credits.
+- Includes a separately gated OpenAI-compatible live provider and bounded multi-turn experiment runner; no live empirical run has yet been executed.
 - Writes one JSONL record per run and a CSV summary.
 - Keeps model/provider integration separate from experiment orchestration.
 
@@ -31,7 +32,7 @@ Expected outputs:
 - G3: persona + structured context
 - G4: persona + structured context + bounded feedback + task-aware control
 
-The current runner validates condition/task orchestration only. It does not yet call any model. A provider adapter must be implemented and version-pinned before empirical data collection.
+The dry-run runner validates condition/task orchestration only. The separate live runner can call an OpenAI-compatible provider, but the exact model/provider must be selected and version-pinned before empirical data collection.
 
 ## Data integrity
 
