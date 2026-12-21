@@ -31,7 +31,7 @@ Any claimed contribution must be supported by an implemented method and comparat
 
 ## Experiment prototype
 
-PersonaLab prototype files are in [`personlab/`](personlab/README.md). The current implementation supports offline dry-run validation only; it does not call an LLM. See the [provider interface specification](personlab/PROVIDER_INTERFACE.md) before connecting a model.
+PersonaLab prototype files are in [`personlab/`](personlab/README.md). The implementation includes an opt-in OpenAI-compatible live provider and a bounded experiment runner, but no live model experiment has been executed. Dry-run is synthetic software validation only. Live calls require explicit flags, credentials, a fixed model ID, and a call budget.
 
 ## Evaluation data strategy
 
