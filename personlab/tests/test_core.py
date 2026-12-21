@@ -1,7 +1,7 @@
 import unittest
-from personlab.context_state import ContextState
-from personlab.feedback import BoundedFeedbackAdapter, FeedbackEvent, StyleState
-from personlab.provider import MockProvider
+from personlab.persona_lab.context_state import ContextState
+from personlab.persona_lab.feedback import BoundedFeedbackAdapter, FeedbackEvent, StyleState
+from personlab.persona_lab.provider import MockProvider
 
 
 class ContextStateTests(unittest.TestCase):
