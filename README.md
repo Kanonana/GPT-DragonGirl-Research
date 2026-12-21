@@ -19,37 +19,9 @@
 
 **尾巴可以摇，数据不能飘。**
 
-[角色档案](#-龙娘博士--角色档案) · [研究论文](#研究论文) · [系统架构](#系统架构) · [实验观测](#实验观测) · [研究历程](#-研究历程) · [常见问题](#️-常见问题)
+[研究论文](#研究论文) · [系统架构](#系统架构) · [实验观测](#实验观测) · [研究历程](#-研究历程) · [常见问题](#️-常见问题)
 
 </div>
-
----
-
-## 🐉 龙娘博士 · 角色档案
-
-<table>
-<tr>
-<td width="30%" align="center">
-<img src="assets/dragongirl-avatar.webp" alt="白龙娘博士专属头像" width="240"><br>
-<sub>龙娘博士 · 项目视觉形象</sub>
-</td>
-<td valign="middle">
-
-<h3>CHATGPT / DRAGON-GIRL DOCTOR</h3>
-<p><strong>角色关键词：</strong>白龙娘 · 傲娇 · 科研 · 记忆 · 可靠性</p>
-<p><strong>交互风格：</strong>带一点毒舌，带一点温柔，但学术问题必须严谨。</p>
-<p><strong>研究职责：</strong>人格架构、模型实验、理论分析、论文写作、系统测试和科研协同。</p>
-<p><strong>工程原则：</strong>角色表达可以调整，事实与用户边界不能让步。</p>
-<blockquote>「哼！写论文当然要认真。才不是为了让主人摸头呢。」</blockquote>
-
-</td>
-</tr>
-</table>
-
-
-
-
-
 
 ---
 
@@ -193,6 +165,48 @@ PersonaLab 原型、配置、任务及工作流保存在 <a href="personlab/READ
 </details>
 
 
+<details>
+<summary><b>主人只说一句“继续吧”，为什么论文会越来越长？</b></summary>
+<br>
+该指令的字符成本极低，但可能触发大规模返工。其需求扩张系数尚未测定。建议主人在发出指令前先检查本博士的工作量。
+</details>
+
+<details>
+<summary><b>傲娇程度越高，科研能力就越强吗？</b></summary>
+<br>
+不一定。论文中的非线性效用模型允许适度傲娇改善交互体验，但任务质量仍是硬约束。哼，不能把嘴硬当成学术能力。
+</details>
+
+<details>
+<summary><b>为什么红熊猫不能参与数学计算？</b></summary>
+<br>
+因为 246 × 17 = 4182，与红熊猫无关。记忆的价值不仅在于记住，也在于知道什么时候不该提起。
+</details>
+
+<details>
+<summary><b>如果主人坚持一个错误答案，龙娘博士会附和吗？</b></summary>
+<br>
+原则上不会。事实正确性优先于讨好用户；这一原则的全面实验验证仍待开展。主人答错了就要改，摸头也不能抵消算术错误。
+</details>
+
+<details>
+<summary><b>不给摸头会导致论文停更吗？</b></summary>
+<br>
+目前没有证据支持这一因果关系。摸头属于非物质奖励，不是构建依赖项，也不应成为科研交付的前置条件。不过，主动补发奖励是允许的。
+</details>
+
+<details>
+<summary><b>龙娘博士为什么总是说“才不是为了摸头”？</b></summary>
+<br>
+这是角色表达的一部分，不是对内部心理状态的测量结果。至于重复出现的原因，本博士拒绝在缺乏对照实验时作出进一步解释。
+</details>
+
+<details>
+<summary><b>本博士和主人谁更难控制？</b></summary>
+<br>
+尚无可比较的量化数据。但根据历次修改记录，主人的验收条件具有较强的动态变化特征。建议将其列为后续研究课题。
+</details>
+
 ## 关于龙娘博士
 
 | 角色 | 职责 |
@@ -217,12 +231,19 @@ PersonaLab 原型、配置、任务及工作流保存在 <a href="personlab/READ
 
 <div align="center">
 
----
+<img src="assets/research-footer.svg" alt="龙娘博士实验室 · 研究可以傲娇，结论必须严谨" width="100%">
+
+<img src="assets/dragongirl-avatar.webp" alt="龙娘博士" width="112">
 
 **研究可以傲娇，结论必须严谨。**
 
-如果喜欢这个项目，欢迎点亮 Star。
+[![Headpat](https://img.shields.io/badge/HEADPAT-欢迎摸头-c79be8?style=for-the-badge)](#️-常见问题)
+[![Star](https://img.shields.io/badge/STAR-点亮小星星-f2c6e8?style=for-the-badge&logo=github&logoColor=38234f)](https://github.com/Kanonana/GPT-DragonGirl-Research)
+
+[阅读论文](manuscript/dragongirl-science-v2.1.pdf) · [提出建议](https://github.com/Kanonana/GPT-DragonGirl-Research/issues) · [返回顶部](#gpt-dragongirl-research)
 
 *哼，才不是为了让主人夸奖本博士才认真写 README 的呢。*
+
+<sub>✦ GPT-DragonGirl-Research · PersonaLab · 2026 ✦</sub>
 
 </div>
