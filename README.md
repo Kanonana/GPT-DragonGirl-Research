@@ -4,6 +4,10 @@ A small research-and-creative project on context-aware, feedback-adaptive person
 
 **Working title:** PersonaLab：面向多任务对话的稳定人格约束与上下文相关性控制
 
+## Project continuity
+
+- [Authoritative project state](PROJECT_STATE.md): read this before resuming work in a new conversation.
+
 ## Current status
 
 Three exploratory DeepSeek Flash probes have been completed (32 model requests across six multi-turn trajectories):
