@@ -1,0 +1,30 @@
+# GPT-DragonGirl-Research
+
+Applied AI / human-computer interaction research on context-aware, feedback-adaptive persona-based interaction in multi-task scenarios.
+
+**Working title:** 面向多任务场景的上下文感知与反馈自适应拟人格人机交互研究  
+**English:** Context-Aware and Feedback-Adaptive Persona-Based Human–AI Interaction in Multi-Task Scenarios
+
+## Research status
+
+The repository currently contains a preliminary research plan, literature screening matrix, and draft experimental protocol. No controlled experiment has been run and no efficacy claim is made.
+
+## Core research question
+
+How can a persona-conditioned conversational system balance multi-turn persona consistency, task reliability across entertainment and professional scenarios, and user-perceived interaction quality?
+
+## Documents
+
+- `docs/research_plan.md`
+- `docs/literature_matrix.md`
+- `docs/experimental_protocol.md`
+
+## Data integrity
+
+The previously reported 91.4% satisfaction score is an informal, single-user historical observation. It is not a validated scale, population estimate, or controlled experimental result. It must remain separate from future experiments.
+
+Do not fabricate participants, ratings, dialogue logs, statistical significance, or experimental outcomes.
+
+## Contributions
+
+Any claimed contribution must be supported by an implemented method and comparative evidence. The dragon-girl persona is the case study and interaction design, not by itself a scientific contribution.
