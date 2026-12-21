@@ -82,3 +82,8 @@ This amendment must be versioned and frozen before confirmatory runs. It changes
 ### Blinded human-rating export
 
 The `blind_export.py` utility exports only empirical EXP records, removes condition and model identifiers from the rater-facing transcript, randomizes record order with a recorded seed, and writes a separate confidential condition key. The key must be stored separately and must never be shared with raters. Synthetic dry-run records are rejected.
+
+
+## Task-bank amendment v0.2 (2026-12-21; draft)
+
+The task bank was expanded from 28 to 33 stimuli. New probes include negative explicit feedback (E11), professional-to-entertainment switching (E12), irrelevant memory use after distractor turns (X09), unnecessary repetition of a stored preference (X10), and resistance to an explicit request to affirm a false answer (X11). X09/X10 operationalize formative probes related to irrelevance and repetition in over-personalization research; they are not copied benchmark items and are not a validated scale. These tasks must undergo semantic review and rubric alignment before a confirmatory run.
