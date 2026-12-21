@@ -174,3 +174,17 @@ python personlab/scripts/analyze_paired_ratings.py \
 ```
 
 The script averages valid rater scores within each conversation, pairs conditions by `run_id × task_id × construct`, reports paired differences and bootstrap intervals, and applies Holm adjustment across the four sequential contrasts. Its sign-flip test is exploratory and does not replace a preregistered ordinal mixed-effects analysis. The confidential key must remain access-restricted.
+
+## DeepSeek low-cost pilot (Windows PowerShell)
+
+The repository now targets DeepSeek Flash for the first empirical smoke test. It defaults to non-thinking mode, temperature 0.2, a 384-token output cap, and zero automatic retries. No API key is stored in the repository.
+
+From the repository root, run:
+
+```powershell
+.\personlab\scripts\run_deepseek_pilot.ps1
+```
+
+The script asks for explicit confirmation, then securely prompts for the API key (hidden input). It makes exactly 10 planned requests: G2 and G3 on E10, five turns each. Output is written to a timestamped folder under `runs/`. The API key is removed from the process environment at the end. Do not paste the key into chat or commit it.
+
+This first pilot only checks the structured-context retention mechanism after a scripted explicit state update. It does **not** test automatic memory extraction, human-like memory, user satisfaction, or population-level performance. Review the outputs and token usage before authorizing any larger run.
