@@ -37,6 +37,14 @@
       "structured_context": true,
       "feedback_adaptation": true,
       "task_aware_control": true
+    },
+    {
+      "id": "G5",
+      "name": "persona_context_feedback_no_task_control",
+      "persona_enabled": true,
+      "structured_context": true,
+      "feedback_adaptation": true,
+      "task_aware_control": false
     }
   ]
 }
