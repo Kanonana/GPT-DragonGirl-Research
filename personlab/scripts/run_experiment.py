@@ -188,6 +188,7 @@ def main():
                         "finish_reason": turn.finish_reason,
                         "request_id": turn.request_id,
                         "context_state": turn.context_state,
+                        "structured_context_visible_to_model": bool(condition.get("structured_context", False)),
                         "style_state": turn.style_state,
                     })
                     feedback = turn_spec.get("feedback")
