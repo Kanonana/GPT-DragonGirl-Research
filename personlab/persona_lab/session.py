@@ -20,6 +20,7 @@ class TurnRecord:
     latency_ms: int | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
+    finish_reason: str | None = None
     request_id: str | None = None
     context_state: dict[str, Any] | None = None
     style_state: dict[str, float] | None = None
@@ -81,6 +82,7 @@ class ConversationSession:
             latency_ms=result.latency_ms,
             input_tokens=result.input_tokens,
             output_tokens=result.output_tokens,
+            finish_reason=result.finish_reason,
             request_id=result.request_id,
             context_state=self.context.to_dict(),
             style_state=asdict(self.style),
