@@ -1,9 +1,9 @@
 {
   "schema_version": "0.1",
-  "base_model": "UNCONFIGURED",
+  "base_model": "deepseek-flash",
   "decoding": {
-    "temperature": 0.7,
-    "max_output_tokens": 1024
+    "temperature": 0.2,
+    "max_output_tokens": 384
   },
   "conditions": [
     {
