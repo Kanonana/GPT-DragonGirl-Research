@@ -28,3 +28,7 @@ Do not fabricate participants, ratings, dialogue logs, statistical significance,
 ## Contributions
 
 Any claimed contribution must be supported by an implemented method and comparative evidence. The dragon-girl persona is the case study and interaction design, not by itself a scientific contribution.
+
+## Experiment prototype
+
+PersonaLab prototype files are in [`personlab/`](personlab/README.md). The current implementation supports offline dry-run validation only; it does not call an LLM. See the [provider interface specification](personlab/PROVIDER_INTERFACE.md) before connecting a model.
