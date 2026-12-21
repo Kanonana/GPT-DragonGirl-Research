@@ -21,7 +21,7 @@ All three are exploratory, single-model, single-paired-trajectory probes—not p
 - [Pilot 03 X12 protocol](docs/pilot3_x12_protocol.md)
 - [Pilot 03 X12 audit](docs/pilot3_x12_audit.md)
 - [Manuscript equation and cost audit](docs/manuscript_math_audit_v1.3.md)
-- [v1.3 final-candidate checklist](docs/v1.3_final_candidate_checklist.md)
+- [v1.4 final-candidate checklist](docs/v1.4_final_candidate_checklist.md)
 - [Related-work screening memo](docs/related_work_screening_2026-12-21.md)
 
 ## The dragon-girl case
