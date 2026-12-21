@@ -67,3 +67,18 @@ Do not use the model under test as the sole judge of its own outputs. Use at lea
 - PersonaEval role-identification accuracy is not a measure of persona quality or relationship quality.
 - Public benchmark results, model-generated pilot data, human ratings, and single-user case observations must remain separate evidence streams.
 - No empirical result or causal claim is supported by the current software tests.
+
+
+## Implementation clarification (2026-12-21; protocol amendment draft)
+
+### Equal stimulus access and structured-context manipulation
+
+A task's explicit scenario context is part of the stimulus, not a treatment-exclusive memory aid. It is therefore prepended to the first user turn for every experimental condition. This prevents G3/G5/G4 from receiving task facts that G1/G2 never see.
+
+To make structured-context retention a distinct manipulation, all conditions use the same rolling raw-dialogue window of six messages (three user/assistant turns). Conditions with structured context additionally receive the explicit context-state summary in the system message. The multi-turn E10 recall task places a user preference in the initial stimulus and then includes several distractor turns before asking for recall. Thus, after the preference falls outside the raw-history window, the structured-context condition can use its retained summary; baseline conditions cannot. This tests the implemented retention mechanism, not human-like memory.
+
+This amendment must be versioned and frozen before confirmatory runs. It changes the treatment definition relative to the earlier draft; do not combine results generated under different runner versions without recording the protocol version.
+
+### Blinded human-rating export
+
+The `blind_export.py` utility exports only empirical EXP records, removes condition and model identifiers from the rater-facing transcript, randomizes record order with a recorded seed, and writes a separate confidential condition key. The key must be stored separately and must never be shared with raters. Synthetic dry-run records are rejected.
