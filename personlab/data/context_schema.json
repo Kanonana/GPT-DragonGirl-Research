@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1",
+  "fields": {
+    "active_task_mode": {
+      "type": "string",
+      "allowed": [
+        "entertainment",
+        "professional",
+        "unknown"
+      ]
+    },
+    "explicit_user_constraints": {
+      "type": "array",
+      "items": "string",
+      "description": "Only constraints explicitly supplied in the current study dialogue."
+    },
+    "persona_stable_constraints": {
+      "type": "array",
+      "items": "string",
+      "description": "Loaded from the frozen persona specification."
+    },
+    "temporary_preferences": {
+      "type": "array",
+      "items": "string",
+      "description": "Task-local preferences; expire at the end of the defined scope."
+    },
+    "recent_context_summary": {
+      "type": "string",
+      "description": "Short, evidence-grounded summary of relevant prior turns."
+    },
+    "uncertainty_flags": {
+      "type": "array",
+      "items": "string",
+      "description": "Missing or ambiguous context that must not be guessed."
+    }
+  },
+  "privacy": "Do not store sensitive personal data. Use synthetic or consented study profiles only."
+}
