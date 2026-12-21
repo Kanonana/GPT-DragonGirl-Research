@@ -13,8 +13,8 @@
 
 - **状态更新时间：** 2026-12-21
 - **核对分支：** main
-- **核对时最新提交：** `62ae3476b2e03e8889cf146b174c187fd0389ac2`
-- **最新提交说明：** `paper: refine acknowledgments with restrained tsundere academic voice`
+- **核对时最新提交：** `7277b944e79e36c52a2a96f3703947ddba24ea20`
+- **最新提交说明：** `paper: rewrite acknowledgments in sharp tsundere academic style`
 - **当前论文基线：** `manuscript/DragonGirl_Science_v2.1.md`
 - **论文状态：** 学术戏仿研究 Markdown 内容终稿；尚未制作或验收 Word/PDF。
 
