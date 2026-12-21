@@ -76,6 +76,49 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(provider.calls[1][-3]["content"], "first turn")
         self.assertEqual(provider.calls[1][-2]["content"], "test response")
 
+    def test_task_aware_prompt_tracks_live_mode_switch(self):
+        from personlab.persona_lab.provider import ModelResult
+
+        class RecordingProvider:
+            def __init__(self):
+                self.calls = []
+            def generate(self, **kwargs):
+                self.calls.append(kwargs["messages"])
+                return ModelResult("ok", "test", "test", empirical=False)
+
+        provider = RecordingProvider()
+        session = ConversationSession(
+            condition={"persona_enabled": False, "structured_context": True,
+                       "feedback_adaptation": False, "task_aware_control": True},
+            task={"id": "E08", "stratum": "entertainment", "prompt": "start"},
+            persona={}, provider=provider, model="test"
+        )
+        session.respond("first")
+        session.switch_task_mode("professional")
+        second = session.respond("technical question")
+        self.assertIn("Task mode: professional", provider.calls[1][0]["content"])
+        self.assertEqual(second.task_mode, "professional")
+        self.assertEqual(second.context_state["active_task_mode"], "professional")
+
+    def test_turn_record_snapshots_feedback_state(self):
+        from personlab.persona_lab.provider import ModelResult
+
+        class RecordingProvider:
+            def generate(self, **kwargs):
+                return ModelResult("ok", "test", "test", empirical=False)
+
+        session = ConversationSession(
+            condition={"persona_enabled": True, "structured_context": True,
+                       "feedback_adaptation": True, "task_aware_control": True},
+            task={"id": "E08", "stratum": "entertainment", "prompt": "start"},
+            persona={}, provider=RecordingProvider(), model="test"
+        )
+        before = session.respond("first")
+        session.apply_explicit_feedback(FeedbackEvent("persona_expression", "increase"))
+        after = session.respond("second")
+        self.assertEqual(before.style_state["persona_expression"], 0.6)
+        self.assertAlmostEqual(after.style_state["persona_expression"], 0.65)
+
     def test_feedback_only_changes_when_enabled(self):
         from personlab.persona_lab.feedback import FeedbackEvent
         session = ConversationSession(
