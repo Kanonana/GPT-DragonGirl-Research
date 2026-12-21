@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Explicitly gated live experiment runner.
+
+No API calls occur unless --mode live AND --confirm-live are both supplied.
+A bounded --max-calls value is mandatory. Secrets are never written to outputs.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from dataclasses import asdict
+
+from personlab.persona_lab.openai_compatible import OpenAICompatibleProvider
+from personlab.persona_lab.session import ConversationSession
+from personlab.persona_lab.feedback import FeedbackEvent
+
+
+def read_json(path: str):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def digest_file(path: str) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--conditions", required=True)
+    p.add_argument("--tasks", required=True)
+    p.add_argument("--persona", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--mode", choices=["dry-run", "live"], default="dry-run")
+    p.add_argument("--confirm-live", action="store_true")
+    p.add_argument("--max-calls", type=int, default=0)
+    p.add_argument("--condition-ids", default="", help="Comma-separated IDs; empty means all")
+    p.add_argument("--task-ids", default="", help="Comma-separated IDs; empty means all")
+    p.add_argument("--model", default="")
+    p.add_argument("--temperature", type=float, default=0.2)
+    p.add_argument("--max-output-tokens", type=int, default=512)
+    p.add_argument("--timeout", type=int, default=60)
+    args = p.parse_args()
+
+    config = read_json(args.conditions)
+    task_bank = read_json(args.tasks)
+    persona = read_json(args.persona)
+    conditions = config["conditions"]
+    tasks = task_bank["tasks"]
+    if args.condition_ids:
+        wanted = set(args.condition_ids.split(","))
+        conditions = [c for c in conditions if c["id"] in wanted]
+    if args.task_ids:
+        wanted = set(args.task_ids.split(","))
+        tasks = [t for t in tasks if t["id"] in wanted]
+    if not conditions or not tasks:
+        p.error("No conditions or tasks selected")
+    pairs = [(c, t) for c in conditions for t in tasks]
+
+    if args.mode == "live":
+        if not args.confirm_live:
+            p.error("Live mode requires explicit --confirm-live")
+        if args.max_calls < 1:
+            p.error("Live mode requires --max-calls >= 1")
+        if args.max_calls < len(pairs):
+            p.error(f"Selected design requires {len(pairs)} calls but --max-calls is {args.max_calls}; narrow condition/task IDs explicitly")
+        if not args.model:
+            p.error("Live mode requires --model with the exact model ID")
+        provider = OpenAICompatibleProvider(timeout_seconds=args.timeout)
+    else:
+        if args.confirm_live:
+            p.error("Do not combine --confirm-live with dry-run")
+        if args.max_calls:
+            p.error("--max-calls is only valid in live mode")
+        provider = None
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).isoformat()
+    manifest = {
+        "project": "GPT-DragonGirl-Research",
+        "runner_version": "0.2",
+        "mode": args.mode,
+        "evidence_stream": "EXP" if args.mode == "live" else "SOFTWARE_DRY_RUN",
+        "timestamp_utc": stamp,
+        "model": args.model if args.mode == "live" else None,
+        "provider": "openai-compatible" if args.mode == "live" else None,
+        "temperature": args.temperature if args.mode == "live" else None,
+        "max_output_tokens": args.max_output_tokens if args.mode == "live" else None,
+        "condition_ids": [c["id"] for c in conditions],
+        "task_ids": [t["id"] for t in tasks],
+        "planned_calls": len(pairs),
+        "model_invoked": args.mode == "live",
+        "config_sha256": digest_file(args.conditions),
+        "tasks_sha256": digest_file(args.tasks),
+        "persona_sha256": digest_file(args.persona),
+        "warning": "Dry-run output is synthetic and non-empirical." if args.mode == "dry-run" else "Live output is model-generated EXP data, not human participant data."
+    }
+    records_path = out / "experiment_records.jsonl"
+    with records_path.open("w", encoding="utf-8") as f:
+        for index, (condition, task) in enumerate(pairs, 1):
+            if args.mode == "dry-run":
+                record = {
+                    "record_id": f"dryrun-{index:05d}",
+                    "evidence_stream": "SOFTWARE_DRY_RUN",
+                    "condition_id": condition["id"],
+                    "task_id": task["id"],
+                    "model_invoked": False,
+                    "empirical": False,
+                    "response": "[DRY-RUN ONLY — NO MODEL INVOKED]"
+                }
+            else:
+                session = ConversationSession(
+                    condition=condition,
+                    task=task,
+                    persona=persona,
+                    provider=provider,
+                    model=args.model,
+                    temperature=args.temperature,
+                    max_output_tokens=args.max_output_tokens,
+                )
+                turn = session.respond(task["prompt"])
+                record = {
+                    "record_id": f"{stamp}:{condition['id']}:{task['id']}",
+                    "evidence_stream": "EXP",
+                    "source_id": "PersonaLab",
+                    "condition_id": condition["id"],
+                    "task_id": task["id"],
+                    "task_stratum": task.get("stratum"),
+                    "constructs": task.get("scores", []),
+                    "model_provider": turn.provider,
+                    "model_version": turn.model,
+                    "persona_version": persona.get("version"),
+                    "context_schema_version": "0.1",
+                    "temperature": args.temperature,
+                    "max_output_tokens": args.max_output_tokens,
+                    "latency_ms": getattr(turn, "latency_ms", None),
+                    "empirical": turn.empirical,
+                    "annotator_type": "not_applicable",
+                    "input_text": turn.user_text,
+                    "response_text": turn.assistant_text,
+                    "created_at_utc": stamp
+                }
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            print(f"[{index}/{len(pairs)}] {condition['id']} / {task['id']} saved")
+
+    (out / "run_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(manifest, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
