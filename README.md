@@ -32,3 +32,7 @@ Any claimed contribution must be supported by an implemented method and comparat
 ## Experiment prototype
 
 PersonaLab prototype files are in [`personlab/`](personlab/README.md). The current implementation supports offline dry-run validation only; it does not call an LLM. See the [provider interface specification](personlab/PROVIDER_INTERFACE.md) before connecting a model.
+
+## Evaluation data strategy
+
+See [Public Data and Human-Evaluation Strategy v0.2](docs/public_data_and_human_evaluation_strategy_v0.2.md) for benchmark selection, license screening, and the separation of BENCH / EXP / CASE evidence.
