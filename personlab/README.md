@@ -141,3 +141,21 @@ python personlab/scripts/audit_tasks.py --input personlab/data/tasks.json
 ```
 
 See [task-bank audit notes](../docs/task_bank_audit_v0.2.md) for revisions and unresolved construct-validity risks.
+
+## Blinded human-rating export
+
+After a live experiment, export only empirical records for rating:
+
+```bash
+python personlab/scripts/blind_export.py \
+  --input runs/pilot/experiment_records.jsonl \
+  --output runs/blind_package.jsonl \
+  --key secure/blinding_key.json \
+  --seed 20261221
+```
+
+Share only `blind_package.jsonl` with raters. Keep the key file access-restricted and separate. The exporter rejects dry-run records and strips condition/model identifiers from the rater-facing file.
+
+## Equal stimulus and context retention
+
+Explicit scenario facts are included in the first user turn for every condition. Every condition receives the same six-message rolling raw-history window. Structured-context conditions additionally receive a context-state summary. This makes the retention manipulation explicit and testable; it is not evidence of human-like memory. See the protocol amendment for details.
