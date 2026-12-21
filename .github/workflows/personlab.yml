@@ -1,0 +1,46 @@
+name: PersonaLab validation
+
+on:
+  push:
+    paths:
+      - "personlab/**"
+      - ".github/workflows/personlab.yml"
+  pull_request:
+    paths:
+      - "personlab/**"
+      - ".github/workflows/personlab.yml"
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest discover -s personlab/tests -v
+      - name: Validate benchmark registry JSON
+        run: python -m json.tool personlab/data/benchmark_registry.json > /dev/null
+      - name: Validate evidence schema JSON
+        run: python -m json.tool personlab/data/evidence_record.schema.json > /dev/null
+      - name: Run offline dry-run
+        run: |
+          python personlab/scripts/persona_lab.py \
+            --mode dry-run \
+            --config personlab/configs/conditions.json \
+            --tasks personlab/data/tasks.json \
+            --out /tmp/persona-lab-ci
+      - name: Check dry-run record count
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("/tmp/persona-lab-ci/run_manifest.json")
+          data = json.loads(p.read_text())
+          assert data["model_invoked"] is False
+          assert data["synthetic_pipeline_validation"] is True
+          assert data["record_count"] == data["condition_count"] * data["task_count"]
+          print("Dry-run manifest validated:", data["record_count"], "synthetic records")
+          PY
