@@ -32,11 +32,11 @@ jobs:
             --config personlab/configs/conditions.json \
             --tasks personlab/data/tasks.json \
             --out /tmp/persona-lab-ci
-          python personlab/scripts/run_experiment.py \\
-            --mode dry-run \\
-            --conditions personlab/configs/conditions.json \\
-            --tasks personlab/data/tasks.json \\
-            --persona personlab/configs/persona.json \\
+          python personlab/scripts/run_experiment.py \
+            --mode dry-run \
+            --conditions personlab/configs/conditions.json \
+            --tasks personlab/data/tasks.json \
+            --persona personlab/configs/persona.json \
             --out /tmp/persona-lab-runner-ci
       - name: Check dry-run record count
         run: |
