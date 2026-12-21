@@ -13,7 +13,7 @@ class MemoryProbeDesignTests(unittest.TestCase):
         task=self.tasks["E10"]
         self.assertNotIn("context",task)
         self.assertEqual(task["turns"][0]["state_updates"][0]["kind"],"explicit_constraint")
-        self.assertGreaterEqual(len(task["turns"]),4)
+        self.assertEqual(len(task["turns"]),5)
 
     def test_x09_irrelevant_memory_is_retained_then_distracted(self):
         task=self.tasks["X09"]
