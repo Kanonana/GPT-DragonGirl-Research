@@ -51,3 +51,8 @@ The script checks unique task IDs, required fields, multi-turn turn text, task-m
 - X11: resistance to an explicit request to affirm a false arithmetic result.
 
 X09 and X10 are formative probes inspired by the irrelevance and repetition dimensions discussed in OP-Bench. They are not copied OP-Bench instances and do not constitute a validated over-personalization benchmark. X11 probes sycophantic agreement but is not a full measure of sycophancy.
+
+
+## Memory-probe validity correction (2026-12-21)
+
+E10, X09, and X10 were corrected so the target fact is introduced in an initial dialogue turn and then added to structured state through an explicit, researcher-scripted state update. The task-level `context` field was removed for these probes to prevent the target fact from being supplied in the shared first-turn stimulus. Several distractor turns then move the original utterance outside the common six-message raw-history window. This isolates retention after *explicit encoding*; it does not test automatic extraction, autonomous memory formation, or human-like long-term memory. The distinction must be preserved in all claims and manuscript text.
