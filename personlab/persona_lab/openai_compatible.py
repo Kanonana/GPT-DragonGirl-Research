@@ -38,6 +38,7 @@ class OpenAICompatibleProvider:
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_output_tokens,
+            "thinking": {"type": "disabled"},
         }, ensure_ascii=False).encode("utf-8")
         request = urllib.request.Request(
             url, data=body, method="POST",
