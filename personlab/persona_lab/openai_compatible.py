@@ -69,6 +69,7 @@ class OpenAICompatibleProvider:
                         latency_ms=latency_ms,
                         input_tokens=usage.get("prompt_tokens"),
                         output_tokens=usage.get("completion_tokens"),
+                        finish_reason=choices[0].get("finish_reason"),
                         request_id=payload.get("id") or response.headers.get("x-request-id"),
                         empirical=True,
                     )
