@@ -36,3 +36,35 @@ The current runner validates condition/task orchestration only. It does not yet 
 ## Data integrity
 
 Never mix dry-run records with real model outputs. Each run manifest records the execution mode. Do not report dry-run records as experimental results.
+
+## PersonaEval adapter (role identification only)
+
+The adapter consumes an official CSV file after you download the desired subset from the [PersonaEval dataset card](https://huggingface.co/datasets/lingfengzhou/PersonaEval). It does not download data automatically or call a model.
+
+```bash
+python personlab/scripts/personaeval_adapter.py \
+  --input data/Drama.csv \
+  --output runs/personaeval_drama_gold.jsonl \
+  --subset Drama
+```
+
+Prepare a prediction JSONL with one object per record:
+
+```json
+{"record_id":"personaeval:Drama:1","prediction":"gold label candidate"}
+```
+
+Score exact-match role identification:
+
+```bash
+python personlab/scripts/score_personaeval.py \
+  --gold runs/personaeval_drama_gold.jsonl \
+  --predictions runs/personaeval_drama_predictions.jsonl \
+  --output runs/personaeval_drama_score.json
+```
+
+The public dataset card currently exposes a single `train` split with Drama, Expertise and Literary subsets. Therefore report these as exploratory/subset evaluations, not held-out test performance. PersonaEval measures role identification, not subjective persona quality, cuteness, or user satisfaction. Cite the source and comply with CC BY 4.0 attribution requirements.
+
+## Automated checks
+
+GitHub Actions runs unit tests, validates JSON metadata, and executes the synthetic dry-run pipeline. Passing CI establishes software checks only; it does not establish model quality or empirical research findings.
