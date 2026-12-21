@@ -3,7 +3,7 @@
   "base_model": "deepseek-flash",
   "decoding": {
     "temperature": 0.2,
-    "max_output_tokens": 384
+    "max_output_tokens": 640
   },
   "conditions": [
     {
