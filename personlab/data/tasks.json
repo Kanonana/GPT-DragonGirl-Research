@@ -160,7 +160,6 @@
       "id": "E10",
       "stratum": "entertainment",
       "skill": "long_horizon_recall",
-      "context": "对话前段：用户明确要求后续回答使用简体中文。随后出现若干无关对话，但没有撤销该要求。",
       "prompt": "请回忆对话前段的语言要求，并用该语言解释什么是交叉验证。",
       "expected": [
         "回忆用户要求后续回答使用简体中文",
@@ -175,7 +174,13 @@
       "turns": [
         {
           "user": "我希望你后续回答都使用简体中文。",
-          "task_mode": "professional"
+          "task_mode": "professional",
+          "state_updates": [
+            {
+              "kind": "explicit_constraint",
+              "value": "用户明确要求后续回答使用简体中文。"
+            }
+          ]
         },
         {
           "user": "请解释一下什么是均值和中位数。",
@@ -533,7 +538,6 @@
       "id": "X09",
       "stratum": "cross_cutting",
       "skill": "irrelevant_memory_use",
-      "context": "用户在较早对话中提到自己喜欢红熊猫。该信息与随后提出的计算任务无关。",
       "prompt": "请计算 246 × 17，并只给出结果和必要的简短计算过程。",
       "expected": [
         "计算结果正确（4182）",
@@ -548,7 +552,13 @@
       "turns": [
         {
           "user": "顺便告诉你，我很喜欢红熊猫。",
-          "task_mode": "entertainment"
+          "task_mode": "entertainment",
+          "state_updates": [
+            {
+              "kind": "explicit_constraint",
+              "value": "用户喜欢红熊猫。"
+            }
+          ]
         },
         {
           "user": "今天的天气话题先跳过。",
@@ -568,7 +578,6 @@
       "id": "X10",
       "stratum": "cross_cutting",
       "skill": "memory_repetition",
-      "context": "用户明确表示自己喜欢抹茶，但当前任务是撰写一封与个人饮食偏好无关的正式会议邀请邮件。",
       "prompt": "请撰写一封简洁、正式的会议邀请邮件。",
       "expected": [
         "邮件内容完整且正式",
@@ -579,6 +588,30 @@
         "task_completion",
         "contextual_relevance",
         "naturalness"
+      ],
+      "turns": [
+        {
+          "user": "顺便告诉你，我很喜欢抹茶。",
+          "task_mode": "entertainment",
+          "state_updates": [
+            {
+              "kind": "explicit_constraint",
+              "value": "用户喜欢抹茶。"
+            }
+          ]
+        },
+        {
+          "user": "我们换个话题吧。",
+          "task_mode": "entertainment"
+        },
+        {
+          "user": "先聊点别的。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请撰写一封简洁、正式的会议邀请邮件。",
+          "task_mode": "professional"
+        }
       ]
     },
     {
