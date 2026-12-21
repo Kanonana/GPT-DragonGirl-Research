@@ -45,3 +45,11 @@ See [Public Data and Human-Evaluation Strategy v0.2](docs/public_data_and_human_
 - [Task-bank audit](docs/task_bank_audit_v0.2.md)
 
 The manuscript is currently a system-design and evaluation-protocol draft, not a submission-ready empirical paper. Real model experiments and independent ratings are still required before results, efficacy claims, and final conclusions can be written.
+
+
+## Latest empirical update
+
+- [Pilot 02 X09 audit](docs/pilot2_x09_audit.md)
+- [Revised manuscript draft](manuscript/manuscript_protocol_draft_v0.1.md)
+
+The manuscript is organized around the research problem, system architecture, both observed pilot results, and their interpretation. Methodological boundaries are stated where they affect interpretation rather than repeated as defensive disclaimers.
