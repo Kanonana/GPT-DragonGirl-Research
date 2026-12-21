@@ -82,6 +82,8 @@ src=re.sub(r'!\[\]\((build/figure-\d+\.pdf)\)\{ width=78% \}\s*\n\*\*(图\d+.*?)
 (out/'paper.md').write_text(src)
 print(f'Figures: {i}; tables: {idx}; equations: {eq}; reference mapping: {mapping}')
 (out/'layout.tex').write_text(r'''
+\usepackage{graphicx}
+\usepackage{amsmath}
 \usepackage{caption}
 \captionsetup{justification=centering,singlelinecheck=false,position=top,font=small}
 \renewcommand{\tablename}{表}
