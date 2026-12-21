@@ -23,7 +23,8 @@ class RatingAggregationTests(unittest.TestCase):
         item = result["summary"][0]
         self.assertEqual(item["n_ratings"], 4)
         self.assertEqual(item["two_rater_complete_pairs"], 2)
-        self.assertIsNotNone(item["quadratic_weighted_kappa"])
+        self.assertEqual(item["rater_pair_count"], 1)
+        self.assertIsNotNone(result["inter_rater_agreement_by_rater_pair"][0]["quadratic_weighted_kappa"])
 
     def test_rejects_duplicate_rater_record_construct(self):
         rows = [
