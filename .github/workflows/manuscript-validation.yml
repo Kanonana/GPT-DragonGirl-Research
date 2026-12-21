@@ -1,0 +1,37 @@
+name: Manuscript validation
+
+on:
+  push:
+    paths:
+      - "manuscript/**"
+      - "personlab/scripts/audit_manuscript_v1_5.py"
+      - ".github/workflows/manuscript-validation.yml"
+  pull_request:
+    paths:
+      - "manuscript/**"
+      - "personlab/scripts/audit_manuscript_v1_5.py"
+      - ".github/workflows/manuscript-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manuscript-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Run v1.5 structure and numerical audit
+        run: |
+          python personlab/scripts/audit_manuscript_v1_5.py \
+            --manuscript manuscript/DragonGirl_Science_v1.5.md \
+            --output manuscript/v1.5_audit_results.json
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dragon-girl-manuscript-v1.5-audit
+          path: manuscript/v1.5_audit_results.json
+          retention-days: 30
