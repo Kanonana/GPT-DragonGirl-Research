@@ -19,7 +19,8 @@ All three are exploratory, single-model, single-paired-trajectory probes—not p
 
 ## Manuscript
 
-- [Dragon-Girl Science v2.0 — final creative research manuscript](manuscript/DragonGirl_Science_v2.0.md)
+- [Dragon-Girl Science v2.1 — final manuscript](manuscript/DragonGirl_Science_v2.1.md)
+- [Dragon-Girl Science v2.0 — prior version](manuscript/DragonGirl_Science_v2.0.md)
 - [Dragon-Girl Science v1.5 — prior candidate](manuscript/DragonGirl_Science_v1.5.md)
 - [v1.5 manuscript audit script](personlab/scripts/audit_manuscript_v1_5.py)
 - [v1.4 prior candidate](manuscript/DragonGirl_Science_v1.4.md) (retained for version history)
