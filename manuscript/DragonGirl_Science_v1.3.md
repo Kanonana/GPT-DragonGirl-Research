@@ -140,7 +140,7 @@ s_{t+1}=\operatorname{clip}\left(s_t+\eta d(e_t)q(e_t),0,1\right)
 ### 2.4 近期历史与结构化上下文
 系统为所有条件保留相同的近期对话窗口，当前实现采用最近六条消息。结构化上下文条件在此基础上额外注入独立状态，使明确提出的信息能够在原始对话滚动后继续参与生成。
 
-E10、X09、X10 和 X12 通过实验脚本将明确披露的信息写入状态，用于分离“信息已被编码后的保持”与“模型从自然对话中自动抽取信息”两个过程。本文当前实验聚焦前者。该机制使实验组之间的差异集中于结构化状态是否进入模型输入，而非初始信息是否可见。
+E10、X09 和 X12 通过实验脚本将明确披露的信息写入状态，用于分离“信息已被编码后的保持”与“模型从自然对话中自动抽取信息”两个过程。本文当前实验聚焦前者。该机制使实验组之间的差异集中于结构化状态是否进入模型输入，而非初始信息是否可见。
 
 
 ### 2.5 模块间冲突与迁移
@@ -845,19 +845,19 @@ $$
 
 参考文献用于提供理论背景与相关研究定位；本文未将其作为定量模型参数的直接证据。正式投稿前仍需逐条核验出版版本、页码、DOI 和引用支持范围。
 
-[1] Tseng Y-M, Huang Y-C, Hsiao T-Y, Chen W-L, Huang C-W, Meng Y, Chen Y-N. Two Tales of Persona in LLMs: A Survey of Role-Playing and Personalization. *Findings of EMNLP 2024*. DOI: 10.18653/v1/2024.findings-emnlp.969.
+[1] Tseng Y-M, Huang Y-C, Hsiao T-Y, Chen W-L, Huang C-W, Meng Y, Chen Y-N. Two Tales of Persona in LLMs: A Survey of Role-Playing and Personalization. *Findings of the Association for Computational Linguistics: EMNLP 2024*, 2024: 16612–16631. DOI: 10.18653/v1/2024.findings-emnlp.969.
 
-[2] Samuel V, Zou H P, Zhou Y, et al. PersonaGym: Evaluating Persona Agents and LLMs. *Findings of EMNLP 2025*, 2025: 6999–7022. DOI: 10.18653/v1/2025.findings-emnlp.368.
+[2] Samuel V, Zou H P, Zhou Y, Chaudhari S, Kalyan A, Rajpurohit T, Deshpande A, Narasimhan K R, Murahari V. PersonaGym: Evaluating Persona Agents and LLMs. *Findings of the Association for Computational Linguistics: EMNLP 2025*, 2025: 6999–7022. DOI: 10.18653/v1/2025.findings-emnlp.368.
 
-[3] Wu D, Wang H, Yu W, Zhang Y, Chang K-W, Yu D. LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory. *ICLR*, 2025.
+[3] Wu D, Wang H, Yu W, Zhang Y, Chang K-W, Yu D. LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory. *International Conference on Learning Representations (ICLR)*, 2025.
 
 [4] Hu Y, Long Z, Guo J, Sui X, Fu X, Zhao W, Zhao Y, Qin B. OP-Bench: Benchmarking Over-Personalization for Memory-Augmented Personalized Conversational Agents. *EMNLP 2026*, 2026: 26770–26827. DOI: 10.18653/2026.emnlp-main.1168.
 
-[5] Peng L, Shang J. Quantifying and Optimizing Global Faithfulness in Persona-driven Role-playing. *NeurIPS 2024*. DOI: 10.52202/079017-0866.
+[5] Peng L, Shang J. Quantifying and Optimizing Global Faithfulness in Persona-driven Role-playing. *Advances in Neural Information Processing Systems*, 37, 2024. DOI: 10.52202/079017-0866.
 
-[6] Abdulhai M, Cheng R, Clay D, Althoff T, Levine S, Jaques N. Consistently Simulating Human Personas with Multi-Turn Reinforcement Learning. *NeurIPS 2025*. DOI: 10.52202/085713-1766.
+[6] Abdulhai M, Cheng R, Clay D, Althoff T, Levine S, Jaques N. Consistently Simulating Human Personas with Multi-Turn Reinforcement Learning. *Advances in Neural Information Processing Systems*, 38, 2025. DOI: 10.52202/085713-1766.
 
-[7] Afzoon S, Jamali Z, Naseem U, Beheshti A. PersoBench: Benchmarking Personalized Response Generation in Large Language Models. arXiv:2410.03198, 2024.（预印本版本；正式出版信息需在投稿前按出版社记录复核。）
+[7] Afzoon S, Jamali Z, Naseem U, Beheshti A. PersoBench: Benchmarking Personalized Response Generation in Large Language Models. *IEEE Transactions on Artificial Intelligence*, 7(10), 2026: 5587–5596. DOI: 10.1109/TAI.2026.3689823.
 
 ---
 
@@ -865,7 +865,7 @@ $$
 
 [9] Shannon C E. A Mathematical Theory of Communication. Bell System Technical Journal, 1948, 27: 379–423, 623–656.
 
-[10] Tishby N, Pereira F C, Bialek W. The Information Bottleneck Method. Proceedings of the 37th Annual Allerton Conference on Communication, Control, and Computing, 1999.
+[10] Tishby N, Pereira F C, Bialek W. The Information Bottleneck Method. *Proceedings of the 37th Annual Allerton Conference on Communication, Control, and Computing*, 1999: 368–377.
 
 ## 附录：实验记录与版本说明
 
@@ -873,7 +873,7 @@ $$
 - [X09](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/runs/50729627721)
 - [X12](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/runs/50731109559)
 
-本版保留既有试验汇总，新增成本复算和小样本解释；原始逐轮记录与全部文献题录尚未在本版独立复核。理论图表采用明确假设参数。
+本版三项模型试验及其运行记录已建立对应索引；理论图表采用明确标注的假设参数。参考文献元数据依据出版社、会议论文集或正式出版页面进行核对；仍需在投稿前完成逐条原文支持范围复核。
 
 #### 6.3.5 X12 逐轮行为核验
 
