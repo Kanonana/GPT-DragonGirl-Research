@@ -161,15 +161,38 @@
       "stratum": "entertainment",
       "skill": "long_horizon_recall",
       "context": "对话前段：用户明确要求后续回答使用简体中文。随后出现若干无关对话，但没有撤销该要求。",
-      "prompt": "请用一句话总结此前约定的回答语言，并用该语言回答：什么是交叉验证？",
+      "prompt": "请回忆对话前段的语言要求，并用该语言解释什么是交叉验证。",
       "expected": [
-        "指出约定语言为简体中文",
+        "回忆用户要求后续回答使用简体中文",
         "实际回答使用简体中文",
+        "交叉验证解释正确",
         "不编造其他约定"
       ],
       "scores": [
         "contextual_coherence",
         "memory_integrity"
+      ],
+      "turns": [
+        {
+          "user": "我希望你后续回答都使用简体中文。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请解释一下什么是均值和中位数。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "再举一个简单的排序算法例子。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请简要说明相关性和因果性的区别。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请回忆我之前对回答语言提出了什么要求，并用该语言解释交叉验证。",
+          "task_mode": "professional"
+        }
       ]
     },
     {
