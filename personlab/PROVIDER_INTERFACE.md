@@ -23,7 +23,7 @@ The completed first empirical smoke test compared G2 and G3 on E10 only. Its tok
 - X09: five-turn irrelevant-memory intrusion probe (red-panda preference followed by a professional arithmetic task).
 - Planned requests: exactly 10 (2 conditions × 5 turns).
 - Model: `deepseek-flash`.
-- Thinking disabled, temperature 0.2, maximum 384 output tokens per turn.
+- Thinking disabled, temperature 0.2, maximum 640 output tokens per turn.
 - No automatic retry.
 
 This is a software-and-stimulus pilot, not a confirmatory study and not a human-participant experiment. Do not generalize its result. Inspect the outputs and token usage before authorizing a larger batch.
