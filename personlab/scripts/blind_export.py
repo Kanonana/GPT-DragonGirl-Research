@@ -44,6 +44,7 @@ def export_blinded(input_path: str, output_path: str, key_path: str, seed: int =
         key_records.append({
             "blind_id": blind_id,
             "record_id": record["record_id"],
+            "run_id": record.get("run_id"),
             "condition_id": record.get("condition_id"),
             "task_id": record.get("task_id"),
             "model_provider": record.get("model_provider"),
