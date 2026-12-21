@@ -67,8 +67,7 @@ def number_equation(m):
  if old:mapping[int(old.group(1))]=eq
  body=re.sub(r'\\tag\{\d+\}','',body).strip()
  return '\n\\begin{equation}\n'+body+'\n\\end{equation}\n'
-src=re.sub(r'\$\$([\s\S]*?)\$\
-,number_equation,src)
+src=re.sub(r'[$][$]([\s\S]*?)[$][$]',number_equation,src)
 src=re.sub(r'式[（(](\d+)[）)]',lambda m:'式('+str(mapping[int(m.group(1))])+')',src)
 titles=['研究层次与核心变量','龙娘博士角色特征与控制方式','傲娇与温暖表达的组合','交替反馈稳态计算','耦合系数与最优表达强度','可爱性评价维度与锚点','摸头反馈饱和模型计算','多目标优化策略示例','反馈间隔与稳态响应','记忆调用阈值示例','顺序组件消融条件','E10 实验结果','X09 实验结果','X12 实验结果','X12 逐轮行为核验','配对实验联合结果','建议的扩展实验矩阵','返工损失与成本计算','失效模式及处置','返工参数敏感性','经济与验收判据']
 idx=0
