@@ -1,0 +1,66 @@
+name: DeepSeek cloud pilot — X12 selective memory
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type RUN to authorize the 12-request X12 pilot"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    if: ${{ inputs.confirm == 'RUN' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check API secret is configured
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "::error::Repository secret DEEPSEEK_API_KEY is not configured."
+            exit 1
+          fi
+
+      - name: Run selective-memory pilot
+        env:
+          PERSONALAB_BASE_URL: https://api.deepseek.com
+          PERSONALAB_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          out="runs/pilot_deepseek_X12_${stamp}"
+          python personlab/scripts/run_experiment.py \
+            --conditions personlab/configs/conditions.json \
+            --tasks personlab/data/tasks.json \
+            --persona personlab/configs/persona.json \
+            --out "$out" \
+            --mode live \
+            --confirm-live \
+            --max-calls 12 \
+            --condition-ids G2,G3 \
+            --task-ids X12 \
+            --model deepseek-flash \
+            --temperature 0.2 \
+            --max-output-tokens 640 \
+            --max-retries 0
+
+      - name: Upload selective-memory records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepseek-x12-selective-memory-records
+          path: runs/pilot_deepseek_X12_*/
+          if-no-files-found: warn
+          retention-days: 7
