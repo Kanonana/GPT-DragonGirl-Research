@@ -62,6 +62,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: deepseek-x09-relevance-records
-          path: runs/pilot_deepseek_E10_*/
+          path: runs/pilot_deepseek_X09_*/
           if-no-files-found: warn
           retention-days: 7
