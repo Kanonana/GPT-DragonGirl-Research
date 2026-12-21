@@ -54,8 +54,24 @@ def render(m):
 src=re.sub(r'~~~mermaid\n([\s\S]*?)~~~',render,src)
 assert i==7
 src=src.replace('\\[','$$').replace('\\]','$$')
-title,rest=src.split('\n',1)
-src='---\ntitle: "'+title[2:]+'"\nlang: zh-CN\n---\n'+rest
+# Build a compact bilingual title block; bypass Pandoc's oversized default title layout.
+lines=src.splitlines()
+zh_title=lines[0].removeprefix('# ').strip()
+en_title=lines[2].strip().strip('*').strip()
+src='\n'.join(lines[5:]).lstrip()
+title_tex=r'''\begin{center}
+{\fontsize{20pt}{26pt}\selectfont\bfseries '''+zh_title+r'''\par}
+\vspace{0.35em}
+{\rmfamily\fontsize{12pt}{15pt}\selectfont\bfseries '''+en_title+r'''\par}
+\vspace{0.45em}
+{\rmfamily\fontsize{11pt}{13pt}\selectfont ChatGPT\par}
+\end{center}
+\vspace{0.6em}
+
+'''
+src=title_tex+src
+# Center every table column, including the header row.
+src=re.sub(r'(?m)^(\|[^\n]*\|)\n(\|(?:\s*:?-+:?\s*\|)+)',lambda m:m.group(1)+'\n'+re.sub(r':?-+:',':---:',m.group(2)),src)
 # Number every display equation and remap existing textual references.
 eq=0
 mapping={}
@@ -81,16 +97,26 @@ assert idx==len(titles)
 src=re.sub(r'!\[\]\((build/figure-\d+\.pdf)\)\{ width=78% \}\s*\n\*\*(图\d+.*?)\*\*',lambda m:'\n\\begin{center}\n\\begin{minipage}{0.95\\linewidth}\n\\centering\n\\includegraphics[width=0.85\\linewidth,height=0.28\\textheight,keepaspectratio]{'+m.group(1)+'}\n\\par\\smallskip\\small '+m.group(2)+'\n\\end{minipage}\n\\end{center}\n',src)
 (out/'paper.md').write_text(src)
 print(f'Figures: {i}; tables: {idx}; equations: {eq}; reference mapping: {mapping}')
-(out/'layout.tex').write_text(r'''
+(out/'layout.tex').write_text(r'''\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{TeX Gyre Termes}
+\setCJKmainfont{Noto Serif CJK SC}
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\emergencystretch=3em
+
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{caption}
 \captionsetup{justification=centering,singlelinecheck=false,position=top,font=small}
+\captionsetup[figure]{justification=centering}
+\captionsetup[table]{justification=centering}
 \renewcommand{\tablename}{表}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.15}
 \raggedbottom
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0pt}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
 ''')
