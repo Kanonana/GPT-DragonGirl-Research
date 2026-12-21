@@ -13,8 +13,8 @@
 
 - **状态更新时间：** 2026-12-21
 - **核对分支：** main
-- **核对时最新提交：** `9e32fc5a8ba6e6c4759c2d2f7509483a6a8a6614`
-- **最新提交说明：** `paper: finalize standalone findings and remove residual metanarrative`
+- **核对时最新提交：** `c67c8c7f6cf28d615eb9f86467d78097fcdcb270`
+- **最新提交说明：** `paper: expand acknowledgments of project initiator and research collaboration`
 - **当前论文基线：** `manuscript/DragonGirl_Science_v2.1.md`
 - **论文状态：** 学术戏仿研究 Markdown 内容终稿；尚未制作或验收 Word/PDF。
 
