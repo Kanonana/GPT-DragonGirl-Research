@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "base_model": "UNCONFIGURED",
+  "decoding": {
+    "temperature": 0.7,
+    "max_output_tokens": 1024
+  },
+  "conditions": [
+    {
+      "id": "G1",
+      "name": "base_assistant",
+      "persona_enabled": false,
+      "structured_context": false,
+      "feedback_adaptation": false,
+      "task_aware_control": false
+    },
+    {
+      "id": "G2",
+      "name": "static_persona",
+      "persona_enabled": true,
+      "structured_context": false,
+      "feedback_adaptation": false,
+      "task_aware_control": false
+    },
+    {
+      "id": "G3",
+      "name": "persona_with_context",
+      "persona_enabled": true,
+      "structured_context": true,
+      "feedback_adaptation": false,
+      "task_aware_control": false
+    },
+    {
+      "id": "G4",
+      "name": "full_adaptive_system",
+      "persona_enabled": true,
+      "structured_context": true,
+      "feedback_adaptation": true,
+      "task_aware_control": true
+    }
+  ]
+}
