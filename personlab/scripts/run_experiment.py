@@ -124,7 +124,30 @@ def main():
                     temperature=args.temperature,
                     max_output_tokens=args.max_output_tokens,
                 )
-                turn = session.respond(task["prompt"])
+                scripted_turns = task.get("turns") or [{"user": task["prompt"]}]
+                turn_records = []
+                for turn_spec in scripted_turns:
+                    if turn_spec.get("task_mode"):
+                        session.switch_task_mode(turn_spec["task_mode"])
+                    turn = session.respond(turn_spec["user"])
+                    turn_records.append({
+                        "turn_index": turn.turn_index,
+                        "task_mode": turn.task_mode,
+                        "user_text": turn.user_text,
+                        "response_text": turn.assistant_text,
+                        "latency_ms": turn.latency_ms,
+                        "input_tokens": turn.input_tokens,
+                        "output_tokens": turn.output_tokens,
+                        "request_id": turn.request_id,
+                    })
+                    feedback = turn_spec.get("feedback")
+                    if feedback:
+                        session.apply_explicit_feedback(FeedbackEvent(
+                            dimension=feedback["dimension"],
+                            direction=feedback["direction"],
+                            strength=feedback.get("strength", 1.0),
+                            explicit=True,
+                        ))
                 record = {
                     "record_id": f"{stamp}:{condition['id']}:{task['id']}",
                     "evidence_stream": "EXP",
@@ -139,14 +162,10 @@ def main():
                     "context_schema_version": "0.1",
                     "temperature": args.temperature,
                     "max_output_tokens": args.max_output_tokens,
-                    "latency_ms": turn.latency_ms,
-                    "input_tokens": turn.input_tokens,
-                    "output_tokens": turn.output_tokens,
-                    "request_id": turn.request_id,
-                    "empirical": turn.empirical,
+                    "empirical": all(x.empirical for x in session.records),
                     "annotator_type": "not_applicable",
-                    "input_text": turn.user_text,
-                    "response_text": turn.assistant_text,
+                    "turn_count": len(turn_records),
+                    "turns": turn_records,
                     "created_at_utc": stamp
                 }
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
