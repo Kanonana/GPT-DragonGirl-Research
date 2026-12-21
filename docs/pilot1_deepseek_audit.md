@@ -27,7 +27,7 @@ The two turn-3 responses each used exactly 384 output tokens and visibly ended m
 
 The run occurred at 04:33 UTC on Monday. DeepSeek's official pricing page defines weekday peak windows as 01:00–04:00 and 06:00–10:00 UTC; this run was outside those windows. At the listed off-peak Flash rates ($0.15 / million uncached input tokens and $0.60 / million output tokens), a conservative all-input-cache-miss estimate is:
 
-`(7,275 × 0.15 + 2,472 × 0.60) / 1,000,000 = USD 0.002581`
+`(7,275 × 0.15 + 2,472 × 0.60) / 1,000,000 = USD 0.00257445`
 
 Actual billed cost may be lower if some input tokens were cache hits. The run manifest does not contain cache-hit token counts or a provider invoice, so this is an estimate, not an exact charge. See the [official DeepSeek pricing page](https://api-docs.deepseek.com/quick_start/pricing/).
 
