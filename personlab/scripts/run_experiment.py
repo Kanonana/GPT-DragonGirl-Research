@@ -61,14 +61,15 @@ def main():
     if not conditions or not tasks:
         p.error("No conditions or tasks selected")
     pairs = [(c, t) for c in conditions for t in tasks]
+    planned_requests = sum(len(t.get("turns") or [{"user": t["prompt"]}]) for _, t in pairs)
 
     if args.mode == "live":
         if not args.confirm_live:
             p.error("Live mode requires explicit --confirm-live")
         if args.max_calls < 1:
             p.error("Live mode requires --max-calls >= 1")
-        if args.max_calls < len(pairs):
-            p.error(f"Selected design requires {len(pairs)} calls but --max-calls is {args.max_calls}; narrow condition/task IDs explicitly")
+        if args.max_calls < planned_requests:
+            p.error(f"Selected design requires {planned_requests} model requests (including multi-turn tasks) but --max-calls is {args.max_calls}; narrow condition/task IDs explicitly")
         if not args.model:
             p.error("Live mode requires --model with the exact model ID")
         provider = OpenAICompatibleProvider(timeout_seconds=args.timeout)
@@ -94,7 +95,8 @@ def main():
         "max_output_tokens": args.max_output_tokens if args.mode == "live" else None,
         "condition_ids": [c["id"] for c in conditions],
         "task_ids": [t["id"] for t in tasks],
-        "planned_calls": len(pairs),
+        "planned_condition_task_pairs": len(pairs),
+        "planned_model_requests": planned_requests,
         "model_invoked": args.mode == "live",
         "config_sha256": digest_file(args.conditions),
         "tasks_sha256": digest_file(args.tasks),
