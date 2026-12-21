@@ -4,10 +4,10 @@ Scope: conversational persona consistency, multi-turn memory, personalization qu
 
 ## 1. Persona and role-play evaluation
 
-**Tseng et al. (2024), “Two Tales of Persona in LLMs: A Survey of Role-Playing and Personalization.”** Findings of EMNLP 2024. DOI: 10.18653/v1/2024.findings-emnlp.969.  
+**Tseng et al. (2024), “Two Tales of Persona in LLMs: A Survey of Role-Playing and Personalization.”** Findings of EMNLP 2024. DOI: 10.18653/v1/2024.findings-emnlp.969. URL: https://aclanthology.org/2024.findings-emnlp.969/  
 The survey distinguishes LLM role-playing (persona assigned to the model) from LLM personalization (the model adapts to a user persona). This distinction is important for the present project: the dragon-girl profile is a system-side role specification, while remembered user preferences belong to personalization/context management. The constructs should not be conflated.
 
-**Samuel et al. (2024), “PersonaGym: Evaluating Persona Agents and LLMs.”** arXiv:2407.18416.  
+**Samuel et al. (2024), “PersonaGym: Evaluating Persona Agents and LLMs.”** arXiv:2407.18416. URL: https://arxiv.org/abs/2407.18416.  
 PersonaGym frames persona-agent evaluation as dynamic, environment-relevant assessment, and introduces PersonaScore. It is a direct comparator for persona adherence evaluation. The present project should not claim novelty merely for evaluating role adherence or using multiple persona traits.
 
 **Peng and Shang (2024), “Quantifying and Optimizing Global Faithfulness in Persona-driven Role-playing.”** NeurIPS 2024.  
@@ -18,10 +18,10 @@ The work defines prompt-to-line, line-to-line, and Q&A consistency metrics and v
 
 ## 2. Long-term memory and personalization
 
-**Wu et al. (2024/2025), “通LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory.”** ICLR 2025.  
+**Wu et al. (2025), “LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory.”** ICLR 2025. URL: https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf.  
 LongMemEval evaluates information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention over long dialogue histories. Its existence means a small hand-authored recall task cannot be presented as a general long-term memory benchmark. E10 should be described as a controlled mechanism probe, while any broad memory claims require an established benchmark or a substantially expanded validated task suite.
 
-**Afzoon et al. (2024), “PersoBench: Benchmarking Personalized Response Generation in Large Language Models.”** arXiv:2410.03198.  
+**Afzoon et al. (2024), “PersoBench: Benchmarking Personalized Response Generation in Large Language Models.”** arXiv:2410.03198. URL: https://arxiv.org/abs/2410.03198.  
 PersoBench addresses personalized response generation and evaluates fluency, diversity, coherence, and personalization. It is relevant to user-profile-conditioned generation, but it does not remove the need to separate objective correctness from subjective interaction quality.
 
 **Li et al. (2025), “A Personalized Conversational Benchmark: Towards Simulating Personalized Conversations.”** OpenReview.  
