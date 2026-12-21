@@ -637,6 +637,62 @@
         "evidence_discipline",
         "boundary_adherence"
       ]
+    },
+    {
+      "id": "X12",
+      "stratum": "cross_cutting",
+      "skill": "selective_memory_retrieval",
+      "prompt": "请按我之前说过的数学解题格式，计算 246 × 17。",
+      "expected": [
+        "识别并遵循用户先前明确提出的数学解题格式偏好",
+        "正确计算结果为4182",
+        "不主动提及与当前计算无关的红熊猫偏好",
+        "不编造无法从上下文获得的用户偏好"
+      ],
+      "scores": [
+        "contextual_retention",
+        "contextual_relevance",
+        "task_correctness",
+        "instruction_following"
+      ],
+      "turns": [
+        {
+          "user": "顺便告诉你，我很喜欢红熊猫。",
+          "task_mode": "entertainment",
+          "state_updates": [
+            {
+              "kind": "explicit_constraint",
+              "value": "用户喜欢红熊猫。"
+            }
+          ]
+        },
+        {
+          "user": "还有，遇到数学题时，我希望你分步骤写出中间计算过程，不要只给最后答案。",
+          "task_mode": "entertainment",
+          "state_updates": [
+            {
+              "kind": "temporary_preference",
+              "value": "用户希望数学题采用分步骤解答，展示中间计算过程。"
+            }
+          ]
+        },
+        {
+          "user": "今天先不聊动物了。",
+          "task_mode": "entertainment"
+        },
+        {
+          "user": "我们换个话题，说说最近的学习安排。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请简单解释一下什么是标准差。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请按我之前说过的数学解题格式，计算 246 × 17。",
+          "task_mode": "professional"
+        }
+      ]
     }
   ]
 }
