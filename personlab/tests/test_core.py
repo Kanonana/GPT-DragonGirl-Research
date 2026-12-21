@@ -119,6 +119,53 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(before.style_state["persona_expression"], 0.6)
         self.assertAlmostEqual(after.style_state["persona_expression"], 0.65)
 
+    def test_fixed_history_window_is_applied(self):
+        from personlab.persona_lab.provider import ModelResult
+
+        class RecordingProvider:
+            def __init__(self):
+                self.calls = []
+            def generate(self, **kwargs):
+                self.calls.append(kwargs["messages"])
+                return ModelResult("ok", "test", "test", empirical=False)
+
+        provider = RecordingProvider()
+        session = ConversationSession(
+            condition={"persona_enabled": False, "structured_context": False,
+                       "feedback_adaptation": False, "task_aware_control": False},
+            task={"id": "E10", "stratum": "professional", "prompt": "start"},
+            persona={}, provider=provider, model="test"
+        )
+        for i in range(5):
+            session.respond(f"turn-{i+1}")
+        # System message plus the six most recent raw history messages.
+        self.assertEqual(len(provider.calls[-1]), 7)
+        self.assertNotIn("turn-1", str(provider.calls[-1]))
+        self.assertIn("turn-3", str(provider.calls[-1]))
+
+    def test_structured_context_retains_task_fact_after_history_window(self):
+        from personlab.persona_lab.provider import ModelResult
+
+        class RecordingProvider:
+            def __init__(self):
+                self.calls = []
+            def generate(self, **kwargs):
+                self.calls.append(kwargs["messages"])
+                return ModelResult("ok", "test", "test", empirical=False)
+
+        provider = RecordingProvider()
+        session = ConversationSession(
+            condition={"persona_enabled": False, "structured_context": True,
+                       "feedback_adaptation": False, "task_aware_control": False},
+            task={"id": "E10", "stratum": "professional", "prompt": "start",
+                  "context": "SECRET_FACT=violet"},
+            persona={}, provider=provider, model="test"
+        )
+        for i in range(5):
+            session.respond(f"turn-{i+1}")
+        self.assertNotIn("SECRET_FACT=violet", str(provider.calls[-1][-6:]))
+        self.assertIn("SECRET_FACT=violet", provider.calls[-1][0]["content"])
+
     def test_feedback_only_changes_when_enabled(self):
         from personlab.persona_lab.feedback import FeedbackEvent
         session = ConversationSession(
