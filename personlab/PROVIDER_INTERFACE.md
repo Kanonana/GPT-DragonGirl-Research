@@ -9,18 +9,18 @@ PersonaLab now includes an opt-in DeepSeek-compatible Chat Completions adapter. 
 - Credentials: environment variables `PERSONALAB_BASE_URL` and `PERSONALAB_API_KEY`
 - Thinking mode: explicitly disabled by default for this low-cost pilot.
 - Temperature: fixed across conditions; pilot default is 0.2.
-- Maximum output: pilot default is 384 tokens per turn.
+- Maximum output: pilot default is 640 tokens per turn.
 - Retries: default 0 to avoid accidental duplicate paid requests after ambiguous network failures.
 
 The provider uses the OpenAI-compatible `/chat/completions` endpoint. The API key must never be committed to Git, written to run manifests, or pasted into chat.
 
 ## Pilot protocol
 
-The first proposed empirical smoke test compares G2 and G3 on E10 only:
+The completed first empirical smoke test compared G2 and G3 on E10 only. Its token audit and limitations are documented in `../docs/pilot1_deepseek_audit.md`. The next staged smoke test is X09:
 
 - G2: static persona without structured context.
 - G3: static persona with structured context.
-- E10: five-turn language-preference retention task.
+- X09: five-turn irrelevant-memory intrusion probe (red-panda preference followed by a professional arithmetic task).
 - Planned requests: exactly 10 (2 conditions × 5 turns).
 - Model: `deepseek-flash`.
 - Thinking disabled, temperature 0.2, maximum 384 output tokens per turn.
