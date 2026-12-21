@@ -13,9 +13,9 @@
 
 - **状态更新时间：** 2026-12-21
 - **核对分支：** main
-- **核对时最新提交：** `72ffb944db094500056242007592fd4cce385f6c`
-- **最新提交说明：** `paper: freeze v2.0 creative research manuscript with integrated conclusions and figure numbering`
-- **当前论文基线：** `manuscript/DragonGirl_Science_v2.0.md`
+- **核对时最新提交：** `9e32fc5a8ba6e6c4759c2d2f7509483a6a8a6614`
+- **最新提交说明：** `paper: finalize standalone findings and remove residual metanarrative`
+- **当前论文基线：** `manuscript/DragonGirl_Science_v2.1.md`
 - **论文状态：** 学术戏仿研究 Markdown 内容终稿；尚未制作或验收 Word/PDF。
 
 ## 3. 已完成实验
@@ -34,7 +34,7 @@
 
 ## 4. 已有关键成果
 
-- 论文：`manuscript/DragonGirl_Science_v2.0.md`
+- 论文：`manuscript/DragonGirl_Science_v2.1.md`
 - 公式与实验数据审计：`docs/manuscript_math_audit_v1.5.md`
 - 参考文献元数据核验：`docs/reference_verification_v1.5.md`
 - 终稿候选检查清单：`docs/v1.5_final_candidate_checklist.md`
@@ -46,7 +46,7 @@ Manuscript validation workflow run `50736721066` 已成功。其范围是文稿�
 
 ## 5. 当前阶段与待办
 
-当前阶段：**v2.0 内容冻结；后续仅按需排版或另立实验版本**。
+当前阶段：**v2.1 内容冻结；后续仅按需排版或另立实验版本**。
 
 以下为可选后续工作，不是本次学术戏仿内容终稿的冻结前提：
 1. 完成正文每条关键引用与原文支持范围的逐项核验。
