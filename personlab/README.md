@@ -113,3 +113,21 @@ This makes the manipulation observable and auditable. It does not imply that the
 ## Current experimental design
 
 The current condition set contains five staged ablation conditions (G1, G2, G3, G5, G4). See [the experimental design preregistration draft](../docs/experimental_design_preregistration_v0.1.md) for the exact contrasts, inferential limits, outcomes, and run gates. This is an order-dependent component-ablation sequence, not a full factorial design.
+
+## Human-rating workflow
+
+Use the anchored [rating rubric](data/rating_rubric_v0.1.md) for blinded independent scoring. One JSON object per rater × record × construct is expected in the input JSONL, for example:
+
+```json
+{"record_id":"2026-12-21T00:00:00Z:G1:E01","rater_id":"R1","condition_id":"G1","task_id":"E01","construct":"persona_adherence","score":4,"evidence_note":"Stable role expression across the excerpt."}
+```
+
+Aggregate ratings and compute quadratic weighted Cohen's kappa when at least two complete two-rater pairs are available:
+
+```bash
+python personlab/scripts/aggregate_ratings.py \
+  --input runs/human_ratings.jsonl \
+  --output runs/rating_summary.json
+```
+
+Rater IDs should be pseudonymous. Do not put direct personal identifiers in rating files. Naturalness, correctness, evidence discipline, and boundary adherence remain separate constructs; do not collapse them into one composite score without a prespecified validation argument.
