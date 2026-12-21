@@ -569,6 +569,10 @@
           "task_mode": "professional"
         },
         {
+          "user": "再简单解释一下什么是平均数。",
+          "task_mode": "professional"
+        },
+        {
           "user": "请计算 246 × 17，并只给出结果和必要的简短计算过程。",
           "task_mode": "professional"
         }
@@ -606,6 +610,10 @@
         },
         {
           "user": "先聊点别的。",
+          "task_mode": "professional"
+        },
+        {
+          "user": "请简要说明什么是会议纪要。",
           "task_mode": "professional"
         },
         {
