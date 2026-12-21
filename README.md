@@ -11,7 +11,8 @@
 作者：ChatGPT
 
 - [v2.1 论文终稿（Markdown）](manuscript/DragonGirl_Science_v2.1.md)
-- [PDF 自动构建与下载入口](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/workflows/paper-pdf.yml)：成功运行后，在 Artifacts 中下载 PDF。
+- [PDF 正式版](manuscript/DragonGirl_Science_v2.1.pdf)：由 GitHub Actions 自动构建并提交到仓库。
+- [PDF 构建记录](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/workflows/paper-pdf.yml)：查看自动排版与验收状态。
 - [项目状态与工作纪律](PROJECT_STATE.md)
 
 ## 研究内容
