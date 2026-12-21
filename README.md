@@ -1,15 +1,6 @@
 <div align="center">
 
-<img src="assets/research-banner.svg" alt="GPT-DragonGirl-Research · 龙娘人格研究" width="100%">
-
-<p align="center">
-  <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_%E6%B5%8F%E8%A7%88%E9%A2%84%E8%A7%88.jpg">
-    <img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/docs/previews/02.webp" width="900" alt="GPT 娘白龙娘：完整角色设定图预览，包含三视图、表情、服装与道具">
-  </a>
-</p>
-<p align="center">
-  <sub>角色形象：ZipZipPipe（胖次狐）｜设定补全与拼板：<a href="https://github.com/lmy414">lmy414</a>｜点击查看高清设定图</sub>
-</p>
+<img src="assets/research-banner.webp" alt="GPT-DragonGirl-Research · 白龙娘博士科研实验室" width="100%">
 
 
 # GPT-DragonGirl-Research
@@ -38,11 +29,9 @@
 
 <table>
 <tr>
-<td width="38%" align="center">
-<a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg">
-<img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" alt="白龙娘三视图：正面、侧面和背面" width="100%">
-</a><br>
-<sub>白龙娘 · 三视图</sub>
+<td width="30%" align="center">
+<img src="assets/dragongirl-avatar.webp" alt="白龙娘博士专属头像" width="240"><br>
+<sub>龙娘博士 · 项目视觉形象</sub>
 </td>
 <td valign="middle">
 
@@ -57,23 +46,9 @@
 </tr>
 </table>
 
-<details>
-<summary><b>📚 展开白龙娘完整角色设定画廊（三视图 / 表情 / 服装 / 龙翼龙尾）</b></summary>
 
-<br>
 
-| 设定类别 | 预览与原图 |
-| :---: | :---: |
-| **三视图** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 三视图 设定图"></a> |
-| **表情设计** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_02_%E8%A1%A8%E6%83%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_02_%E8%A1%A8%E6%83%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 表情设计 设定图"></a> |
-| **服装** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_03_%E6%9C%8D%E8%A3%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_03_%E6%9C%8D%E8%A3%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 服装 设定图"></a> |
-| **道具细节** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_04_%E9%81%93%E5%85%B7%E7%BB%86%E8%8A%82_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_04_%E9%81%93%E5%85%B7%E7%BB%86%E8%8A%82_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 道具细节 设定图"></a> |
 
-[查看全部角色设定、制作记录及原始来源](https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98)
-
-</details>
-
-<sub>以上形象为第三方艺术设定，用于说明本项目的角色化交互案例；并非 OpenAI 官方角色形象，也不构成本文实验中的真人受试者或人工评价资料。</sub>
 
 
 ---
@@ -178,6 +153,7 @@ G3 输入开销增加约 25.3%，输出减少约 5.0%。
 
 ```text
 GPT-DragonGirl-Research/
+├── assets/           # 项目视觉素材
 ├── manuscript/       # 正式论文、PDF 与历史索引
 ├── personlab/         # 人格系统原型、配置、任务及测试
 ├── docs/              # 研究设计、实验审计、文献核验
@@ -229,7 +205,7 @@ PersonaLab 原型、配置、任务及工作流保存在 <a href="personlab/READ
 
 ## 🎨 角色美术来源与授权
 
-本页展示的 **GPT 娘 · 白龙娘** 设定图引用自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98)，**图片直接由源仓库提供，本项目不复制或重新授权这些素材**。
+本页横幅与头像为 AI 生成的项目视觉素材，角色设计参考 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98)，未直接展示原始设定图；衍生视觉素材不改变原角色权利归属。
 
 - **原始角色形象与设定**：© [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)。
 - **角色设定图补全与拼板**：© [lmy414](https://github.com/lmy414/ai-chan-sheets)，其补全部分按照 [CC BY-NC-SA 4.0](https://github.com/lmy414/ai-chan-sheets/blob/main/LICENSE) 的条件授权。
