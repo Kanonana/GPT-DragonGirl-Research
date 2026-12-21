@@ -1,4 +1,4 @@
-"""Deterministic prompt assembly for the four PersonaLab conditions."""
+"""Deterministic prompt assembly for the five staged PersonaLab conditions."""
 from __future__ import annotations
 import json
 from pathlib import Path
