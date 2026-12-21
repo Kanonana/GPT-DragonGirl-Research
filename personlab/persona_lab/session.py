@@ -41,6 +41,8 @@ class ConversationSession:
         )
         for constraint in self.persona.get("stable_constraints", []):
             self.context.add_persona_constraint(constraint)
+        if self.task.get("context"):
+            self.context.recent_context_summary = str(self.task["context"])
 
     def respond(self, user_text: str) -> TurnRecord:
         self.history.append({"role": "user", "content": user_text})
