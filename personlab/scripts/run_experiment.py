@@ -11,6 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import sys
+import uuid
 
 # Allow direct execution as `python personlab/scripts/run_experiment.py`.
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -108,7 +109,9 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).isoformat()
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     manifest = {
+        "run_id": run_id,
         "project": "GPT-DragonGirl-Research",
         "runner_version": "0.2",
         "mode": args.mode,
@@ -178,7 +181,8 @@ def main():
                             explicit=True,
                         ))
                 record = {
-                    "record_id": f"{stamp}:{condition['id']}:{task['id']}",
+                    "record_id": f"{run_id}:{condition['id']}:{task['id']}",
+                    "run_id": run_id,
                     "evidence_stream": "EXP",
                     "source_id": "PersonaLab",
                     "condition_id": condition["id"],
