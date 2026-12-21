@@ -1,55 +1,47 @@
 # GPT-DragonGirl-Research
 
-Applied AI / human-computer interaction research on context-aware, feedback-adaptive persona-based interaction in multi-task scenarios.
+A small research-and-creative project on context-aware, feedback-adaptive persona-based interaction in multi-task dialogue.
 
-**Working title:** 面向多任务场景的上下文感知与反馈自适应拟人格人机交互研究  
-**English:** Context-Aware and Feedback-Adaptive Persona-Based Human–AI Interaction in Multi-Task Scenarios
+**Working title:** PersonaLab：面向多任务对话的稳定人格约束与上下文相关性控制
 
-## Research status
+## Current status
 
-The repository currently contains a preliminary research plan, literature screening matrix, and draft experimental protocol. No controlled experiment has been run and no efficacy claim is made.
+Two low-cost DeepSeek Flash pilots have been completed:
+- E10: explicit preference retention after the original disclosure leaves the rolling history window.
+- X09: irrelevant-memory suppression during a professional arithmetic task.
 
-## Core research question
+A third, more discriminating selective-retrieval probe (X12) is prepared but has **not** been run. The two completed pilots are exploratory, single-model, single-trajectory probes—not population-level evidence or confirmatory statistics.
 
-How can a persona-conditioned conversational system balance multi-turn persona consistency, task reliability across entertainment and professional scenarios, and user-perceived interaction quality?
+## Manuscript
 
-## Documents
+- [PersonaLab manuscript v0.2](manuscript/PersonaLab_manuscript_v0.2.md)
+- [Pilot 02 X09 audit](docs/pilot2_x09_audit.md)
+- [Pilot 03 X12 protocol](docs/pilot3_x12_protocol.md)
+- [Related-work screening memo](docs/related_work_screening_2026-12-21.md)
 
-- `docs/research_plan.md`
-- `docs/literature_matrix.md`
-- `docs/experimental_protocol.md`
+## The dragon-girl case
+
+The example persona is **Dragon-Girl Doctor**: tsundere humour, playful teasing, natural Chinese dialogue, and rigorous research behaviour. The project deliberately separates adjustable presentation style from stable requirements such as AI identity transparency, factual accuracy, user boundaries, and research integrity.
+
+The manuscript's scientific core remains auditable. Anime references, jokes, and character notes are welcome as clearly labelled creative elements; they are not counted as experimental evidence.
+
+**Lab motto:** The tail may wag; the data must not drift.
 
 ## Data integrity
 
-The previously reported 91.4% satisfaction score is an informal, single-user historical observation. It is not a validated scale, population estimate, or controlled experimental result. It must remain separate from future experiments.
+- Keep live model outputs (EXP) separate from software dry-runs and illustrative dialogue.
+- The historical 91.4% satisfaction score is a single-user informal observation, not a validated population measure.
+- Do not fabricate participants, ratings, statistical significance, or experimental outcomes.
+- Report null findings and engineering failures alongside positive observations.
 
-Do not fabricate participants, ratings, dialogue logs, statistical significance, or experimental outcomes.
+## Prototype and experiments
 
-## Contributions
+PersonaLab source, task bank, provider adapter, tests, and workflows are under [personlab/](personlab/README.md) and [.github/workflows/](.github/workflows/).
 
-Any claimed contribution must be supported by an implemented method and comparative evidence. The dragon-girl persona is the case study and interaction design, not by itself a scientific contribution.
+The DeepSeek API key is stored only as the repository Actions secret `DEEPSEEK_API_KEY`. Never commit or paste the key into chat.
 
-## Experiment prototype
+### Prepared next experiment
 
-PersonaLab prototype files are in [`personlab/`](personlab/README.md). The implementation includes an opt-in OpenAI-compatible live provider and a bounded experiment runner, but no live model experiment has been executed. Dry-run is synthetic software validation only. Live calls require explicit flags, credentials, a fixed model ID, and a call budget.
+[Launch X12 selective-memory pilot](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/workflows/deepseek-x12-selective-memory.yml).
 
-## Evaluation data strategy
-
-See [Public Data and Human-Evaluation Strategy v0.2](docs/public_data_and_human_evaluation_strategy_v0.2.md) for benchmark selection, license screening, and the separation of BENCH / EXP / CASE evidence.
-
-## Manuscript development
-
-- [Related-work screening memo](docs/related_work_screening_2026-12-21.md)
-- [Protocol manuscript draft v0.1](manuscript/manuscript_protocol_draft_v0.1.md)
-- [Experimental design protocol](docs/experimental_design_preregistration_v0.1.md)
-- [Task-bank audit](docs/task_bank_audit_v0.2.md)
-
-The manuscript is currently a system-design and evaluation-protocol draft, not a submission-ready empirical paper. Real model experiments and independent ratings are still required before results, efficacy claims, and final conclusions can be written.
-
-
-## Latest empirical update
-
-- [Pilot 02 X09 audit](docs/pilot2_x09_audit.md)
-- [Revised manuscript draft](manuscript/manuscript_protocol_draft_v0.1.md)
-
-The manuscript is organized around the research problem, system architecture, both observed pilot results, and their interpretation. Methodological boundaries are stated where they affect interpretation rather than repeated as defensive disclaimers.
+It requires a manual Run workflow action and typing `RUN`. It plans 12 model requests. No API calls occur unless the workflow is manually started.
