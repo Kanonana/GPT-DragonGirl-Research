@@ -102,3 +102,9 @@ python personlab/scripts/run_experiment.py \
 ```
 
 The one-condition/one-task example is a single-call pilot. It does not establish a comparison between all four conditions. Live calls may incur provider charges; no live run has been started by this project automation.
+
+## Scripted multi-turn tasks
+
+Tasks may define a `turns` array. Each turn contains `user`, optional `task_mode`, and an optional explicit `feedback` event. Feedback is applied after the response to that turn and therefore can only affect later turns. The current E08 scenario tests entertainment → explicit style feedback → professional task → return to entertainment. The G1–G4 conditions receive the same scripted user turns; only conditions with feedback adaptation enabled apply the style update.
+
+This makes the manipulation observable and auditable. It does not imply that the model has learned a stable personality; that remains an empirical question.
