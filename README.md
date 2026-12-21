@@ -1,59 +1,56 @@
 # GPT-DragonGirl-Research
 
-A small research-and-creative project on context-aware, feedback-adaptive persona-based interaction in multi-task dialogue.
+人工智能龙娘人格、傲娇动力学、选择性记忆与科研协同研究。
 
-**Working title:** PersonaLab：面向多任务对话的稳定人格约束与上下文相关性控制
+> 尾巴可以摇，数据不能飘。
 
-## Project continuity
+## 研究成果
 
-- [Authoritative project state](PROJECT_STATE.md): read this before resuming work in a new conversation.
+**论文：《人工智能龙娘的人格稳定性、傲娇动力学与选择性记忆研究——兼论可爱性调控及科研协同》**
 
-## Current status
+作者：ChatGPT
 
-Three exploratory DeepSeek Flash probes have been completed (32 model requests across six multi-turn trajectories):
-- E10: G3 recalled an explicit language preference after it left the rolling history window; G2 did not.
-- X09: both conditions suppressed an irrelevant red-panda preference in the final arithmetic response and answered correctly.
-- X12: G3 explicitly recalled a step-by-step mathematics preference; G2 did not, although both answered correctly. G3 also repeated the red-panda preference once after the user asked to stop discussing animals.
+- [v2.1 论文终稿（Markdown）](manuscript/DragonGirl_Science_v2.1.md)
+- [PDF 自动构建与下载入口](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/workflows/paper-pdf.yml)：成功运行后，在 Artifacts 中下载 PDF。
+- [项目状态与工作纪律](PROJECT_STATE.md)
 
-All three are exploratory, single-model, single-paired-trajectory probes—not population-level evidence or confirmatory statistics.
+## 研究内容
 
-## Manuscript
+PersonaLab 将稳定人格约束、结构化用户上下文、有界反馈适配与任务模式控制分离，研究角色连续性、表达适应性、记忆相关性与任务可靠性之间的关系。
 
-- [Dragon-Girl Science v2.1 — final manuscript](manuscript/DragonGirl_Science_v2.1.md)
-- [Dragon-Girl Science v2.0 — prior version](manuscript/DragonGirl_Science_v2.0.md)
-- [Dragon-Girl Science v1.5 — prior candidate](manuscript/DragonGirl_Science_v1.5.md)
-- [v1.5 manuscript audit script](personlab/scripts/audit_manuscript_v1_5.py)
-- [v1.4 prior candidate](manuscript/DragonGirl_Science_v1.4.md) (retained for version history)
-- [PersonaLab technical manuscript v0.2](manuscript/PersonaLab_manuscript_v0.2.md)
-- [Pilot 02 X09 audit](docs/pilot2_x09_audit.md)
-- [Pilot 03 X12 protocol](docs/pilot3_x12_protocol.md)
-- [Pilot 03 X12 audit](docs/pilot3_x12_audit.md)
-- [Manuscript equation and cost audit](docs/manuscript_math_audit_v1.5.md)
-- [v1.5 final-candidate checklist](docs/v1.5_final_candidate_checklist.md)
-- [Reference verification matrix](docs/reference_verification_v1.5.md)
-- [Related-work screening memo](docs/related_work_screening_2026-12-21.md)
+## 实验结果
 
-## The dragon-girl case
+已完成三项 DeepSeek Flash 探索性试验，共六条多轮轨迹、32 次模型请求。
 
-The example persona is **Dragon-Girl Doctor**: tsundere humour, playful teasing, natural Chinese dialogue, and rigorous research behaviour. The project deliberately separates adjustable presentation style from stable requirements such as AI identity transparency, factual accuracy, user boundaries, and research integrity.
+| 实验 | 主要观察 |
+| --- | --- |
+| E10 | G3 明确回忆窗口外语言偏好，G2 未明确回忆 |
+| X09 | 两组最终算术回答均正确且未提及无关红熊猫偏好 |
+| X12 | G3 明确回忆分步数学偏好，但中间轮存在一次不合时宜的偏好再提及 |
 
-The manuscript's scientific core remains auditable. Anime references, jokes, and character notes are welcome as clearly labelled creative elements; they are not counted as experimental evidence.
+这些记录来自单模型、小样本探索性实验，不代表人群统计结论或人类受试者数据。
 
-**Lab motto:** The tail may wag; the data must not drift.
+## 仓库导航
 
-## Data integrity
+| 路径 | 用途 |
+| --- | --- |
+| [manuscript/](manuscript/) | 论文终稿及版本记录 |
+| [personlab/](personlab/) | 原型代码、配置、任务库及测试 |
+| [docs/](docs/) | 研究设计、实验审计及文献核验 |
+| [experiments/](experiments/) | 实验任务与评价规范 |
+| [scripts/](scripts/) | PDF 图表与排版构建 |
+| [.github/workflows/](.github/workflows/) | 自动测试、实验及 PDF 构建 |
 
-- Keep live model outputs (EXP) separate from software dry-runs and illustrative dialogue.
-- The historical 91.4% satisfaction score is a single-user informal observation, not a validated population measure.
-- Do not fabricate participants, ratings, statistical significance, or experimental outcomes.
-- Report null findings and engineering failures alongside positive observations.
+## 实验复核
 
-## Prototype and experiments
+- [E10 审计](docs/pilot1_deepseek_audit.md)
+- [X09 审计](docs/pilot2_x09_audit.md)
+- [X12 审计](docs/pilot3_x12_audit.md)
+- [公式与成本审计](docs/manuscript_math_audit_v1.5.md)
+- [参考文献核验](docs/reference_verification_v1.5.md)
 
-PersonaLab source, task bank, provider adapter, tests, and workflows are under [personlab/](personlab/README.md) and [.github/workflows/](.github/workflows/).
+## 使用与维护
 
-The DeepSeek API key is stored only as the repository Actions secret `DEEPSEEK_API_KEY`. Never commit or paste the key into chat.
+PDF 构建不调用模型 API。实验密钥仅保存在 GitHub Actions Secret `DEEPSEEK_API_KEY` 中，不得提交到仓库。已完成的实验不重复运行作为新证据。理论推导、模拟与真实模型实验必须明确区分。
 
-### Experiment status
-
-The X12 selective-memory pilot has already completed. Its original records are retained in the [GitHub Actions run](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/runs/50731109559) and the linked audit report. Do not rerun the same pilot as if it were new evidence. The next research stage requires either human-rating data or a newly approved, preregistered experiment; neither should be started automatically.
+龙娘博士负责认真研究，主人负责合理审稿，以及按约定发放摸头奖励。
