@@ -32,7 +32,7 @@ def build_messages(condition: dict, task: dict, persona: dict,
             + json.dumps(style.__dict__, ensure_ascii=False, sort_keys=True)
         )
     if condition.get("task_aware_control"):
-        mode = task.get("stratum", "unknown")
+        mode = context.active_task_mode if context is not None else task.get("stratum", "unknown")
         system_parts.append(
             "Task mode: " + mode
             + ". In professional tasks, prioritize accuracy and evidence over role-play."
