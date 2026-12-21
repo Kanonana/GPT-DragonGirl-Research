@@ -30,7 +30,7 @@ This is a software-and-stimulus pilot, not a confirmatory study and not a human-
 
 ## Explicit memory-state updates
 
-For E10/X09/X10, the first user turn supplies an explicit fact and the task script marks that fact as a scripted state update. The runner adds it to the structured state after the first response. Only conditions with structured context expose that state to subsequent prompts. This is a controlled mechanism probe of *retention after explicit encoding*, not a test of automatic memory extraction or human-like memory. The update is deterministic and must be disclosed in any paper.
+For E10/X09/X10, the first user turn supplies an explicit fact and the task script marks that fact as a scripted state update. The runner adds it to the structured state after the first response. Only conditions with structured context expose that state to subsequent prompts. E10/X09/X10 contain enough distractor turns that both the original user fact and its immediate assistant response fall outside the shared six-message raw-history window at the final probe. This is a controlled mechanism probe of *retention after explicit encoding*, not a test of automatic memory extraction or human-like memory. The update is deterministic and must be disclosed in any paper.
 
 ## Cost accounting
 
