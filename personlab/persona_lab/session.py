@@ -58,7 +58,11 @@ class ConversationSession:
             self.condition, task_with_prompt, self.persona, self.context, self.style
         )
         # Preserve multi-turn dialogue after the system message.
-        messages = [messages[0]] + self.history
+        # Fixed rolling dialogue window for every condition. Structured-context
+        # conditions additionally receive the explicit state summary above;
+        # baseline conditions must rely on the same recent raw-history window.
+        history_window_messages = 6
+        messages = [messages[0]] + self.history[-history_window_messages:]
         result = self.provider.generate(
             messages=messages,
             model=self.model,
