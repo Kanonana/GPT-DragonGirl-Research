@@ -17,6 +17,10 @@ class TurnRecord:
     provider: str
     model: str
     empirical: bool
+    latency_ms: int | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    request_id: str | None = None
 
 
 @dataclass
@@ -68,6 +72,10 @@ class ConversationSession:
             provider=result.provider,
             model=result.model,
             empirical=result.empirical,
+            latency_ms=result.latency_ms,
+            input_tokens=result.input_tokens,
+            output_tokens=result.output_tokens,
+            request_id=result.request_id,
         )
         self.records.append(record)
         return record
