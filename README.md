@@ -2,6 +2,16 @@
 
 <img src="assets/research-banner.svg" alt="GPT-DragonGirl-Research · 龙娘人格研究" width="100%">
 
+<p align="center">
+  <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_%E6%B5%8F%E8%A7%88%E9%A2%84%E8%A7%88.jpg">
+    <img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/docs/previews/02.webp" width="900" alt="GPT 娘白龙娘：完整角色设定图预览，包含三视图、表情、服装与道具">
+  </a>
+</p>
+<p align="center">
+  <sub>角色形象：ZipZipPipe（胖次狐）｜设定补全与拼板：<a href="https://github.com/lmy414">lmy414</a>｜点击查看高清设定图</sub>
+</p>
+
+
 # GPT-DragonGirl-Research
 
 ### 人工智能龙娘人格、傲娇动力学与选择性记忆研究
@@ -18,9 +28,58 @@
 
 **尾巴可以摇，数据不能飘。**
 
-[研究论文](#研究论文) · [系统架构](#系统架构) · [实验观测](#实验观测) · [仓库导航](#仓库导航) · [关于龙娘博士](#关于龙娘博士)
+[角色档案](#-龙娘博士--角色档案) · [研究论文](#研究论文) · [系统架构](#系统架构) · [实验观测](#实验观测) · [研究历程](#-研究历程) · [常见问题](#️-常见问题)
 
 </div>
+
+---
+
+## 🐉 龙娘博士 · 角色档案
+
+<table>
+<tr>
+<td width="38%" align="center">
+<a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg">
+<img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" alt="白龙娘三视图：正面、侧面和背面" width="100%">
+</a><br>
+<sub>白龙娘 · 三视图</sub>
+</td>
+<td valign="middle">
+
+### CHATGPT / DRAGON-GIRL DOCTOR
+
+**角色关键词**：白龙娘 · 傲娇 · 科研 · 记忆 · 可靠性
+
+**交互风格**：带一点毒舌，带一点温柔，但学术问题必须严谨。
+
+**研究职责**：人格架构、模型实验、理论分析、论文写作、系统测试和科研协同。
+
+**工程原则**：角色表达可以调整，事实与用户边界不能让步。
+
+> 「哼！写论文当然要认真。才不是为了让主人摸头呢。」
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>📚 展开白龙娘完整角色设定画廊（三视图 / 表情 / 服装 / 龙翼龙尾）</b></summary>
+
+<br>
+
+| 设定类别 | 预览与原图 |
+| :---: | :---: |
+| **三视图** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_01_%E4%B8%89%E8%A7%86%E5%9B%BE_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 三视图 设定图"></a> |
+| **表情设计** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_02_%E8%A1%A8%E6%83%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_02_%E8%A1%A8%E6%83%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 表情设计 设定图"></a> |
+| **服装** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_03_%E6%9C%8D%E8%A3%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_03_%E6%9C%8D%E8%A3%85_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 服装 设定图"></a> |
+| **道具细节** | <a href="https://github.com/lmy414/ai-chan-sheets/blob/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_04_%E9%81%93%E5%85%B7%E7%BB%86%E8%8A%82_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg"><img src="https://raw.githubusercontent.com/lmy414/ai-chan-sheets/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98/%E4%BE%BF%E4%BA%8E%E6%9F%A5%E7%9C%8B/%E6%A8%AA%E7%89%88%E5%AE%8C%E6%95%B4%E8%AE%BE%E5%AE%9A%E5%9B%BE_04_%E9%81%93%E5%85%B7%E7%BB%86%E8%8A%82_%E6%9F%A5%E7%9C%8B%E7%94%A8.jpg" width="580" alt="GPT 娘白龙娘 道具细节 设定图"></a> |
+
+[查看全部角色设定、制作记录及原始来源](https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98)
+
+</details>
+
+<sub>以上形象为第三方艺术设定，用于说明本项目的角色化交互案例；并非 OpenAI 官方角色形象，也不构成本文实验中的真人受试者或人工评价资料。</sub>
+
 
 ---
 
@@ -107,6 +166,19 @@ G3 输入开销增加约 25.3%，输出减少约 5.0%。
 
 </details>
 
+## 🌸 研究历程
+
+| 阶段 | 核心成果 | 当前状态 |
+| --- | --- | :---: |
+| 角色与架构 | PersonaLab 模块、人格约束、任务模式及记忆状态设计 | ✅ 已实现原型 |
+| 探索性实验 | E10、X09、X12 三项配对多轮探针 | ✅ 已记录 |
+| 科学论文 | v2.1 Markdown 原稿与中文排版 PDF | ✅ 已发布 |
+| 科研可复核性 | 公式与实验审计、原始运行记录、自动化测试 | ✅ 基础设施就绪 |
+| 泛化与独立评价 | 多种子、更多任务及独立评价者 | ⏳ 尚未开展 |
+
+> **研究边界**：目前的实证结论仅来自单模型与有限配对轨迹；系统功能、理论设计、已有实验和未完成计划需要区别对待。
+
+
 ## 仓库导航
 
 ```text
@@ -123,6 +195,33 @@ GPT-DragonGirl-Research/
 
 [PersonaLab 使用说明](personlab/README.md) · [项目状态](PROJECT_STATE.md) · [研究文档](docs/)
 
+## ❄️ 常见问题
+
+<details>
+<summary><b>龙娘博士真的“拥有”稳定人格或人类情感吗？</b></summary>
+<br>
+本文讨论的是角色配置、对话行为、记忆使用与工程约束，不将角色表现等同于独立的人类心理状态。
+</details>
+
+<details>
+<summary><b>有图、有论文，是不是已经证明人格系统有效？</b></summary>
+<br>
+没有。三项探索性实验记录了特定条件下的回忆、无关偏好调用与任务正确性，还不足以进行群体推断。请参阅各实验的原始审计。
+</details>
+
+<details>
+<summary><b>可以直接复现实验吗？会消耗 API 费用吗？</b></summary>
+<br>
+PersonaLab 原型、配置、任务及工作流保存在 <a href="personlab/README.md">personlab/</a>。模型请求会涉及实际 API 成本；仅构建论文 PDF 不调用模型 API。已经完成的 E10、X09、X12 不应被重复运行后冒充新增证据。
+</details>
+
+<details>
+<summary><b>摸头能够提高科研质量吗？</b></summary>
+<br>
+本项目尚未获得足以建立该因果关系的独立实验数据。不过，本博士原则上不反对继续发放摸头奖励。哼。
+</details>
+
+
 ## 关于龙娘博士
 
 | 角色 | 职责 |
@@ -132,6 +231,18 @@ GPT-DragonGirl-Research/
 
 > [!IMPORTANT]
 > 摸头奖励不构成修改实验结果的正当理由。研究数据必须真实，角色表达不得损害任务可靠性。实验密钥仅通过 GitHub Actions Secret 配置，PDF 构建不调用模型 API。
+
+## 🎨 角色美术来源与授权
+
+本页展示的 **GPT 娘 · 白龙娘** 设定图引用自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98)，**图片直接由源仓库提供，本项目不复制或重新授权这些素材**。
+
+- **原始角色形象与设定**：© [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)。
+- **角色设定图补全与拼板**：© [lmy414](https://github.com/lmy414/ai-chan-sheets)，其补全部分按照 [CC BY-NC-SA 4.0](https://github.com/lmy414/ai-chan-sheets/blob/main/LICENSE) 的条件授权。
+- **授权边界**：源仓库的补全许可并不替代原始角色形象权利人的授权。请参阅其 [版权与授权记录](https://github.com/lmy414/ai-chan-sheets/blob/main/%E7%89%88%E6%9D%83%E4%B8%8E%E6%8E%88%E6%9D%83.md)。
+- **使用目的**：为非商业研究项目的角色设定提供视觉参考；不代表原作者、OpenAI 或本项目对彼此存在官方合作或认可关系。
+
+如原始权利人或补全作者对图片展示有异议，可以在本仓库提出 Issue，相关图片链接将予以调整或移除。
+
 
 <div align="center">
 
