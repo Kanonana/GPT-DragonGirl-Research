@@ -13,10 +13,10 @@
 
 - **状态更新时间：** 2026-12-21
 - **核对分支：** main
-- **核对时最新提交：** `78cf448091d173e88b8a31e3588a672ec99a3bb5`
-- **最新提交说明：** `layout: install TeX Gyre Termes and use explicit Song-style CJK font settings`
+- **核对时最新提交：** `c36b388b0795708d28f68bc229134c76a80b00a6`
+- **最新提交说明：** `paper: publish formatted v2.1 PDF`
 - **当前论文基线：** `manuscript/DragonGirl_Science_v2.1.md`
-- **论文状态：** Markdown 内容终稿；PDF 已成功构建，现进行中英文字体、标题区与段落缩进的第二轮排版修订。
+- **论文状态：** Markdown 内容终稿；PDF 已成功构建并发布至 `manuscript/DragonGirl_Science_v2.1.pdf`，构建编号 `50749953795`；仍可按需进行视觉精修。
 
 ## 3. 已完成实验
 
@@ -51,7 +51,7 @@ Manuscript validation workflow run `50736721066` 已成功。其范围是文稿�
 - 中文 README 已重写。
 - 10 份早期稿件从当前目录移除，Git 历史保留，索引见 `manuscript/HISTORY.md`。
 - PDF 构建脚本：`scripts/build_pdf.py`；工作流：`.github/workflows/paper-pdf.yml`。构建不调用模型 API。
-- 本轮排版修订：中文使用 Noto Serif CJK SC（宋体风格）；英文与数字使用 TeX Gyre Termes（Times New Roman 度量兼容字体）；中英文标题紧邻排布，作者仅显示居中 `ChatGPT`；正文首行缩进 2em；表格列居中、图注居中。该版本待 Actions 构建及视觉验收。
+- 本轮排版修订：中文使用 Noto Serif CJK SC（宋体风格）；英文与数字使用 TeX Gyre Termes（Times New Roman 度量兼容字体）；中英文标题紧邻排布，作者仅显示居中 `ChatGPT`；正文首行缩进 2em；表格列居中、图注居中。该版本已成功构建并提交主分支；首页此前已抽查，完整逐页验收仍待完成。
 
 以下为可选后续工作，不是本次学术戏仿内容终稿的冻结前提：
 1. 完成正文每条关键引用与原文支持范围的逐项核验。
