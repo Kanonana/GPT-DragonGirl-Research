@@ -6,7 +6,7 @@ PersonaLab is a reproducible experiment harness for the GPT-DragonGirl-Research 
 
 - Loads versioned experiment conditions and task cases from JSON.
 - Runs a deterministic **dry-run simulator** to validate the pipeline without calling an LLM or consuming API credits.
-- Includes a separately gated DeepSeek-compatible live provider and bounded multi-turn experiment runner; the first 10-request DeepSeek pilot has completed (see `../docs/pilot1_deepseek_audit.md`).
+- Includes a separately gated DeepSeek-compatible live provider and bounded multi-turn experiment runner; three exploratory DeepSeek Flash probes (E10, X09, X12) have completed. See the corresponding audit reports in `../docs/`.
 - Writes one JSONL record per run and a CSV summary.
 - Keeps model/provider integration separate from experiment orchestration.
 
@@ -185,6 +185,6 @@ From the repository root, run:
 .\personlab\scripts\run_deepseek_pilot.ps1
 ```
 
-The script asks for explicit confirmation, then securely prompts for the API key (hidden input). The initial run made exactly 10 requests: G2 and G3 on E10, five turns each. The next staged workflow is configured for X09 (also 10 requests) and requires a separate manual launch. Output is written to a timestamped folder under `runs/`. The API key is removed from the process environment at the end. Do not paste the key into chat or commit it.
+The script asks for explicit confirmation, then securely prompts for the API key (hidden input). The completed pilot sequence consists of E10 (10 requests), X09 (10 requests), and X12 (12 requests). Do not rerun these as new evidence; consult the archived run records and audit reports. Output is written to a timestamped folder under `runs/`. The API key is removed from the process environment at the end. Do not paste the key into chat or commit it.
 
 The completed E10 pilot is documented in `../docs/pilot1_deepseek_audit.md`. It checks structured-context retention after a scripted explicit state update. It does **not** test automatic memory extraction, human-like memory, user satisfaction, or population-level performance. The next X09 run probes irrelevant-memory intrusion and is not launched automatically. Review the outputs and token usage before authorizing any larger run.
