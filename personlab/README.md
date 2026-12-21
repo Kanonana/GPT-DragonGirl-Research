@@ -68,3 +68,37 @@ The public dataset card currently exposes a single `train` split with Drama, Exp
 ## Automated checks
 
 GitHub Actions runs unit tests, validates JSON metadata, and executes the synthetic dry-run pipeline. Passing CI establishes software checks only; it does not establish model quality or empirical research findings.
+
+## Experiment runner
+
+The new runner supports a fully offline dry-run and a separately gated live mode.
+
+Offline validation (no model call):
+```bash
+python personlab/scripts/run_experiment.py \
+  --mode dry-run \
+  --conditions personlab/configs/conditions.json \
+  --tasks personlab/data/tasks.json \
+  --persona personlab/configs/persona.json \
+  --out runs/runner-dry
+```
+
+A live run requires all of:
+- explicit `--mode live`;
+- explicit `--confirm-live`;
+- a positive `--max-calls` that covers the selected condition/task matrix;
+- exact model ID via `--model`;
+- provider credentials in environment variables.
+
+Example syntax only (do not run until the model, provider, and budget have been approved):
+```bash
+python personlab/scripts/run_experiment.py \
+  --mode live --confirm-live --max-calls 1 \
+  --condition-ids G1 --task-ids E01 \
+  --conditions personlab/configs/conditions.json \
+  --tasks personlab/data/tasks.json \
+  --persona personlab/configs/persona.json \
+  --model YOUR_EXACT_MODEL_ID --out runs/pilot
+```
+
+The one-condition/one-task example is a single-call pilot. It does not establish a comparison between all four conditions. Live calls may incur provider charges; no live run has been started by this project automation.
