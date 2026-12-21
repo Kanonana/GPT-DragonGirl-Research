@@ -131,3 +131,13 @@ python personlab/scripts/aggregate_ratings.py \
 ```
 
 Rater IDs should be pseudonymous. Do not put direct personal identifiers in rating files. Naturalness, correctness, evidence discipline, and boundary adherence remain separate constructs; do not collapse them into one composite score without a prespecified validation argument.
+
+## Task-bank audit
+
+The 28 drafted tasks are stimuli under development, not a validated scale. Run the structural audit before changing or freezing task data:
+
+```bash
+python personlab/scripts/audit_tasks.py --input personlab/data/tasks.json
+```
+
+See [task-bank audit notes](../docs/task_bank_audit_v0.2.md) for revisions and unresolved construct-validity risks.
