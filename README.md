@@ -36,3 +36,12 @@ PersonaLab prototype files are in [`personlab/`](personlab/README.md). The imple
 ## Evaluation data strategy
 
 See [Public Data and Human-Evaluation Strategy v0.2](docs/public_data_and_human_evaluation_strategy_v0.2.md) for benchmark selection, license screening, and the separation of BENCH / EXP / CASE evidence.
+
+## Manuscript development
+
+- [Related-work screening memo](docs/related_work_screening_2026-12-21.md)
+- [Protocol manuscript draft v0.1](manuscript/manuscript_protocol_draft_v0.1.md)
+- [Experimental design protocol](docs/experimental_design_preregistration_v0.1.md)
+- [Task-bank audit](docs/task_bank_audit_v0.2.md)
+
+The manuscript is currently a system-design and evaluation-protocol draft, not a submission-ready empirical paper. Real model experiments and independent ratings are still required before results, efficacy claims, and final conclusions can be written.
