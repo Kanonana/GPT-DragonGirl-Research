@@ -30,7 +30,8 @@ Expected outputs:
 - G1: base assistant
 - G2: static persona prompt
 - G3: persona + structured context
-- G4: persona + structured context + bounded feedback + task-aware control
+- G5: persona + structured context + bounded explicit-feedback adaptation
+- G4: G5 + task-aware control
 
 The dry-run runner validates condition/task orchestration only. The separate live runner can call an OpenAI-compatible provider, but the exact model/provider must be selected and version-pinned before empirical data collection.
 
