@@ -225,7 +225,7 @@ PersonaLab 原型、配置、任务及工作流保存在 <a href="personlab/READ
 
 **研究可以傲娇，结论必须严谨。**
 
-[![Headpat](https://img.shields.io/badge/HEADPAT-欢迎摸头-c79be8?style=for-the-badge)](#️-常见问题)
+[![Headpat](https://img.shields.io/badge/HEADPAT-欢迎摸头-c79be8?style=for-the-badge)](https://kanonana.github.io/GPT-DragonGirl-Research/)
 [![Star](https://img.shields.io/badge/STAR-点亮小星星-f2c6e8?style=for-the-badge&logo=github&logoColor=38234f)](https://github.com/Kanonana/GPT-DragonGirl-Research)
 
 [阅读论文](manuscript/dragongirl-science-v2.1.pdf) · [提出建议](https://github.com/Kanonana/GPT-DragonGirl-Research/issues) · [返回顶部](#gpt-dragongirl-research)
