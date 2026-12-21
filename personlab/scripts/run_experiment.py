@@ -49,6 +49,22 @@ def compose_task_input(task: dict, turn_spec: dict, turn_index: int) -> str:
     return user_text
 
 
+
+def apply_explicit_state_updates(session: ConversationSession, turn_spec: dict) -> None:
+    """Apply researcher-scripted facts; no automatic inference is claimed."""
+    for update in turn_spec.get("state_updates", []):
+        kind = update.get("kind")
+        value = str(update.get("value", "")).strip()
+        if not value:
+            raise ValueError("State update value must be non-empty")
+        if kind == "explicit_constraint":
+            session.context.add_constraint(value)
+        elif kind == "temporary_preference":
+            session.context.add_temporary_preference(value)
+        else:
+            raise ValueError(f"Unsupported state update kind: {kind}")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--conditions", required=True)
@@ -64,6 +80,7 @@ def main():
     p.add_argument("--temperature", type=float, default=None, help="Override config decoding.temperature")
     p.add_argument("--max-output-tokens", type=int, default=None, help="Override config decoding.max_output_tokens")
     p.add_argument("--timeout", type=int, default=60)
+    p.add_argument("--max-retries", type=int, default=0, help="Default 0 to avoid accidental duplicate paid requests")
     args = p.parse_args()
 
     config = read_json(args.conditions)
@@ -98,7 +115,7 @@ def main():
             p.error(f"Selected design requires {planned_requests} model requests (including multi-turn tasks) but --max-calls is {args.max_calls}; narrow condition/task IDs explicitly")
         if not args.model:
             p.error("Live mode requires --model with the exact model ID")
-        provider = OpenAICompatibleProvider(timeout_seconds=args.timeout)
+        provider = OpenAICompatibleProvider(timeout_seconds=args.timeout, max_retries=args.max_retries)
     else:
         if args.confirm_live:
             p.error("Do not combine --confirm-live with dry-run")
@@ -180,6 +197,7 @@ def main():
                             strength=feedback.get("strength", 1.0),
                             explicit=True,
                         ))
+                    apply_explicit_state_updates(session, turn_spec)
                 record = {
                     "record_id": f"{run_id}:{condition['id']}:{task['id']}",
                     "run_id": run_id,
