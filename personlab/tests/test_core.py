@@ -74,7 +74,7 @@ class SessionTests(unittest.TestCase):
         session.respond("second turn")
         self.assertEqual(len(provider.calls[1]), 4)
         self.assertEqual(provider.calls[1][-3]["content"], "first turn")
-        self.assertEqual(provider.calls[1][-1]["content"], "test response")
+        self.assertEqual(provider.calls[1][-2]["content"], "test response")
 
     def test_feedback_only_changes_when_enabled(self):
         from personlab.persona_lab.feedback import FeedbackEvent
