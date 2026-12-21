@@ -1,31 +1,39 @@
-# Model Provider Interface — Specification v0.1
+# Model Provider Interface — DeepSeek API v0.2
 
-The current PersonaLab runner is a dry-run orchestrator. No model API is connected.
+PersonaLab now includes an opt-in DeepSeek-compatible Chat Completions adapter. No network request occurs at import time.
 
-Before empirical runs, implement a provider adapter with the following conceptual interface:
+## DeepSeek configuration
 
-```python
-class ChatProvider:
-    def generate(self, *, messages, model, temperature, max_output_tokens):
-        """Return {text, provider, model, usage, request_id, latency_ms}."""
-        raise NotImplementedError
-```
+- Base URL: `https://api.deepseek.com`
+- Model: `deepseek-flash`
+- Credentials: environment variables `PERSONALAB_BASE_URL` and `PERSONALAB_API_KEY`
+- Thinking mode: explicitly disabled by default for this low-cost pilot.
+- Temperature: fixed across conditions; pilot default is 0.2.
+- Maximum output: pilot default is 384 tokens per turn.
+- Retries: default 0 to avoid accidental duplicate paid requests after ambiguous network failures.
 
-## Requirements
+The provider uses the OpenAI-compatible `/chat/completions` endpoint. The API key must never be committed to Git, written to run manifests, or pasted into chat.
 
-- Credentials must be read from environment variables or a secure secret manager, never committed to Git.
-- Record provider name, exact model/version, timestamp, decoding parameters, token usage, latency, and request identifier where available.
-- Preserve the exact prompt and context version used for each run, subject to privacy controls.
-- Implement retries with bounded attempts and log failures; never silently replace a failed model with another.
-- Do not combine results from different model versions without explicitly modeling that factor.
-- Keep provider adapters separate from task orchestration and scoring.
-- Include a mock provider only for pipeline tests; mock outputs must be marked non-empirical.
-- Obtain approval before incurring paid API costs.
+## Pilot protocol
 
-## Data record minimum
+The first proposed empirical smoke test compares G2 and G3 on E10 only:
 
-Each real model response must record: experiment ID, condition ID, task ID, task version, persona version, context schema version, provider, model/version, generation settings, input/output timestamps, latency, usage, response text or protected pointer, error status, and whether the record is empirical.
+- G2: static persona without structured context.
+- G3: static persona with structured context.
+- E10: five-turn language-preference retention task.
+- Planned requests: exactly 10 (2 conditions × 5 turns).
+- Model: `deepseek-flash`.
+- Thinking disabled, temperature 0.2, maximum 384 output tokens per turn.
+- No automatic retry.
 
-## Current implementation status
+This is a software-and-stimulus pilot, not a confirmatory study and not a human-participant experiment. Do not generalize its result. Inspect the outputs and token usage before authorizing a larger batch.
 
-Unimplemented. The dry-run runner must not be described as an LLM-connected experiment.
+## Explicit memory-state updates
+
+For E10/X09/X10, the first user turn supplies an explicit fact and the task script marks that fact as a scripted state update. The runner adds it to the structured state after the first response. Only conditions with structured context expose that state to subsequent prompts. This is a controlled mechanism probe of *retention after explicit encoding*, not a test of automatic memory extraction or human-like memory. The update is deterministic and must be disclosed in any paper.
+
+## Cost accounting
+
+Each request records provider-reported input/output token counts. The runner records the planned request count and requires `--max-calls` to cover the exact planned requests. Output tokens are capped per request. Dry-run never calls the provider. A live call requires both `--mode live` and `--confirm-live`.
+
+See the official [DeepSeek API pricing](https://api-docs.deepseek.com/quick_start/pricing/) and [thinking-mode guide](https://api-docs.deepseek.com/guides/thinking_mode/). Prices can change; check the official page before each batch.
