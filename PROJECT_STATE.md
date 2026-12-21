@@ -15,8 +15,8 @@
 - **核对分支：** main
 - **核对时最新提交：** `c36b388b0795708d28f68bc229134c76a80b00a6`
 - **最新提交说明：** `paper: publish formatted v2.1 PDF`
-- **当前论文基线：** `manuscript/DragonGirl_Science_v2.1.md`
-- **论文状态：** Markdown 内容终稿；PDF 已成功构建并发布至 `manuscript/DragonGirl_Science_v2.1.pdf`，构建编号 `50749953795`；仍可按需进行视觉精修。
+- **当前论文基线：** `manuscript/dragongirl-science-v2.1.md`
+- **论文状态：** Markdown 内容终稿；PDF 已成功构建并发布至 `manuscript/dragongirl-science-v2.1.pdf`，构建编号 `50749953795`；仍可按需进行视觉精修。
 
 ## 3. 已完成实验
 
@@ -34,7 +34,7 @@
 
 ## 4. 已有关键成果
 
-- 论文：`manuscript/DragonGirl_Science_v2.1.md`
+- 论文：`manuscript/dragongirl-science-v2.1.md`
 - 公式与实验数据审计：`docs/manuscript_math_audit_v1.5.md`
 - 参考文献元数据核验：`docs/reference_verification_v1.5.md`
 - 终稿候选检查清单：`docs/v1.5_final_candidate_checklist.md`
@@ -46,7 +46,7 @@ Manuscript validation workflow run `50736721066` 已成功。其范围是文稿�
 
 ## 5. 当前阶段与待办
 
-当前阶段：**v2.1 内容冻结；PDF 构建及验收阶段**。
+当前阶段：**v2.1 内容与排版冻结；仓库维护阶段**。
 
 - 中文 README 已重写。
 - 10 份早期稿件从当前目录移除，Git 历史保留，索引见 `manuscript/HISTORY.md`。
@@ -86,3 +86,7 @@ Manuscript validation workflow run `50736721066` 已成功。其范围是文稿�
 4. 对照本文件列出的论文、实验与审计文件，检查是否有更新。
 5. 只在本项目范围内继续当前任务。
 6. 若发现状态冲突，暂停写入，先以实际仓库记录和当前对话澄清。
+
+## 9. 第二轮仓库整理
+
+移除六份过时稿件或检查清单，历史链接见 `manuscript/HISTORY.md`。正式 Markdown 与 PDF 统一为小写连字符命名；保留 v1.3/v1.5 审计依赖、实验代码和记录。清理前基线：864592decc5229cab951bb9b4389b5991ae257bb。

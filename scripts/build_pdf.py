@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 font=font_manager.FontProperties(fname='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
 plt.rcParams['font.family']=font.get_name()
-src=pathlib.Path('manuscript/DragonGirl_Science_v2.1.md').read_text()
+src=pathlib.Path('manuscript/dragongirl-science-v2.1.md').read_text()
 out=pathlib.Path('build');out.mkdir(exist_ok=True)
 i=0
 def render(m):

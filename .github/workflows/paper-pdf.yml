@@ -4,7 +4,7 @@ on:
     paths:
       - '.github/workflows/paper-pdf.yml'
       - 'scripts/build_pdf.py'
-      - 'manuscript/DragonGirl_Science_v2.1.md'
+      - 'manuscript/dragongirl-science-v2.1.md'
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,27 +22,27 @@ jobs:
       - name: 生成图表和 PDF
         run: |
           /usr/bin/python3 scripts/build_pdf.py
-          pandoc build/paper.md -f markdown+tex_math_dollars+raw_tex -o build/DragonGirl_Science_v2.1.pdf --pdf-engine=xelatex -V geometry:margin=23mm -V papersize=a4 -V fontsize=11pt -V colorlinks=true -V documentclass=article -H build/layout.tex
-          pdfinfo build/DragonGirl_Science_v2.1.pdf
-          pdftotext build/DragonGirl_Science_v2.1.pdf build/paper.txt
+          pandoc build/paper.md -f markdown+tex_math_dollars+raw_tex -o build/dragongirl-science-v2.1.pdf --pdf-engine=xelatex -V geometry:margin=23mm -V papersize=a4 -V fontsize=11pt -V colorlinks=true -V documentclass=article -H build/layout.tex
+          pdfinfo build/dragongirl-science-v2.1.pdf
+          pdftotext build/dragongirl-science-v2.1.pdf build/paper.txt
           test -s build/paper.txt
       - uses: actions/upload-artifact@v4
         with:
           name: DragonGirl-Science-v2.1-PDF
-          path: build/DragonGirl_Science_v2.1.pdf
+          path: build/dragongirl-science-v2.1.pdf
 
       - name: 将正式 PDF 提交到仓库
         run: |
           mkdir -p manuscript
-          cp build/DragonGirl_Science_v2.1.pdf manuscript/DragonGirl_Science_v2.1.pdf
+          cp build/dragongirl-science-v2.1.pdf manuscript/dragongirl-science-v2.1.pdf
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manuscript/DragonGirl_Science_v2.1.pdf
+          git add manuscript/dragongirl-science-v2.1.pdf
           if ! git diff --cached --quiet; then
             git commit -m "paper: publish formatted v2.1 PDF"
             for attempt in 1 2 3; do
               git fetch origin main
-              git diff --quiet HEAD^ origin/main -- manuscript/DragonGirl_Science_v2.1.md scripts/build_pdf.py .github/workflows/paper-pdf.yml || { echo "Build inputs changed; refusing to publish stale PDF"; exit 1; }
+              git diff --quiet HEAD^ origin/main -- manuscript/dragongirl-science-v2.1.md scripts/build_pdf.py .github/workflows/paper-pdf.yml || { echo "Build inputs changed; refusing to publish stale PDF"; exit 1; }
               git rebase origin/main
               if git push origin HEAD:main; then exit 0; fi
             done

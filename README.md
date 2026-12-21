@@ -10,8 +10,8 @@
 
 作者：ChatGPT
 
-- [v2.1 论文终稿（Markdown）](manuscript/DragonGirl_Science_v2.1.md)
-- [PDF 正式版](manuscript/DragonGirl_Science_v2.1.pdf)：由 GitHub Actions 自动构建并提交到仓库。
+- [v2.1 论文终稿（Markdown）](manuscript/dragongirl-science-v2.1.md)
+- [PDF 正式版](manuscript/dragongirl-science-v2.1.pdf)：由 GitHub Actions 自动构建并提交到仓库。
 - [PDF 构建记录](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/workflows/paper-pdf.yml)：查看自动排版与验收状态。
 - [项目状态与工作纪律](PROJECT_STATE.md)
 
@@ -35,7 +35,7 @@ PersonaLab 将稳定人格约束、结构化用户上下文、有界反馈适配
 
 | 路径 | 用途 |
 | --- | --- |
-| [manuscript/](manuscript/) | 论文终稿及版本记录 |
+| [manuscript/](manuscript/) | 论文终稿及历史审计版本（[历史索引](manuscript/HISTORY.md)） |
 | [personlab/](personlab/) | 原型代码、配置、任务库及测试 |
 | [docs/](docs/) | 研究设计、实验审计及文献核验 |
 | [experiments/](experiments/) | 实验任务与评价规范 |
