@@ -42,12 +42,19 @@ def main():
     p.add_argument("--condition-ids", default="", help="Comma-separated IDs; empty means all")
     p.add_argument("--task-ids", default="", help="Comma-separated IDs; empty means all")
     p.add_argument("--model", default="")
-    p.add_argument("--temperature", type=float, default=0.2)
-    p.add_argument("--max-output-tokens", type=int, default=512)
+    p.add_argument("--temperature", type=float, default=None, help="Override config decoding.temperature")
+    p.add_argument("--max-output-tokens", type=int, default=None, help="Override config decoding.max_output_tokens")
     p.add_argument("--timeout", type=int, default=60)
     args = p.parse_args()
 
     config = read_json(args.conditions)
+    decoding = config.get("decoding", {})
+    args.temperature = decoding.get("temperature", 0.2) if args.temperature is None else args.temperature
+    args.max_output_tokens = decoding.get("max_output_tokens", 512) if args.max_output_tokens is None else args.max_output_tokens
+    if not 0 <= args.temperature <= 2:
+        p.error("--temperature must be between 0 and 2")
+    if args.max_output_tokens < 1:
+        p.error("--max-output-tokens must be positive")
     task_bank = read_json(args.tasks)
     persona = read_json(args.persona)
     conditions = config["conditions"]
