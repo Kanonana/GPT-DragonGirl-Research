@@ -76,7 +76,10 @@ flowchart LR
 
 将表达状态表示为向量 s_t，其分量对应预定义的表达维度。对明确反馈事件 e_t，系统采用有界更新：
 
-\n\\[\ns_{t+1}=\\operatorname{clip}\\left(s_t+\\eta d(e_t)q(e_t),0,1\\right)\n\\]
+
+\[
+s_{t+1}=\operatorname{clip}\left(s_t+\eta d(e_t)q(e_t),0,1\right)
+\]
 
 其中，η 为更新步长，d(e_t) 表示反馈方向，q(e_t) 表示反馈强度，clip 将各分量限制在 [0,1] 范围内。该机制只调整呈现方式，不改变事实准确性、身份透明和安全边界。
 
