@@ -161,3 +161,16 @@ Share only `blind_package.jsonl` with raters. Keep the key file access-restricte
 ## Equal stimulus and context retention
 
 Explicit scenario facts are included in the first user turn for every condition. Every condition receives the same six-message rolling raw-history window. Structured-context conditions additionally receive a context-state summary. This makes the retention manipulation explicit and testable; it is not evidence of human-like memory. See the protocol amendment for details.
+
+## Paired ablation analysis
+
+After blinded ratings are complete, run the paired analysis using the confidential key:
+
+```bash
+python personlab/scripts/analyze_paired_ratings.py \
+  --ratings runs/human_ratings_blind.jsonl \
+  --key secure/blinding_key.json \
+  --output runs/paired_analysis.json
+```
+
+The script averages valid rater scores within each conversation, pairs conditions by `run_id × task_id × construct`, reports paired differences and bootstrap intervals, and applies Holm adjustment across the four sequential contrasts. Its sign-flip test is exploratory and does not replace a preregistered ordinal mixed-effects analysis. The confidential key must remain access-restricted.
