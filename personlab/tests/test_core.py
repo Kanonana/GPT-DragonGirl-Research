@@ -47,5 +47,45 @@ class ProviderTests(unittest.TestCase):
         self.assertIn("MOCK ONLY", result.text)
 
 
+
+from personlab.persona_lab.session import ConversationSession
+
+
+class SessionTests(unittest.TestCase):
+    def test_multi_turn_history_is_preserved(self):
+        from personlab.persona_lab.provider import ModelResult
+
+        class RecordingProvider:
+            def __init__(self):
+                self.calls = []
+            def generate(self, **kwargs):
+                self.calls.append(kwargs["messages"])
+                return ModelResult("test response", "test", "test", empirical=False)
+
+        provider = RecordingProvider()
+        session = ConversationSession(
+            condition={"persona_enabled": True, "structured_context": True,
+                       "feedback_adaptation": True, "task_aware_control": True},
+            task={"id": "E01", "stratum": "entertainment", "prompt": "first"},
+            persona={"stable_constraints": ["be transparent"]},
+            provider=provider, model="test"
+        )
+        session.respond("first turn")
+        session.respond("second turn")
+        self.assertEqual(len(provider.calls[1]), 4)
+        self.assertEqual(provider.calls[1][-2]["content"], "first turn")
+        self.assertEqual(provider.calls[1][-1]["content"], "test response")
+
+    def test_feedback_only_changes_when_enabled(self):
+        from personlab.persona_lab.feedback import FeedbackEvent
+        session = ConversationSession(
+            condition={"feedback_adaptation": False},
+            task={"id": "E01", "stratum": "entertainment", "prompt": "x"},
+            persona={}, provider=MockProvider(), model="mock"
+        )
+        before = session.style.humor
+        session.apply_explicit_feedback(FeedbackEvent("humor", "increase"))
+        self.assertEqual(session.style.humor, before)
+
 if __name__ == "__main__":
     unittest.main()
