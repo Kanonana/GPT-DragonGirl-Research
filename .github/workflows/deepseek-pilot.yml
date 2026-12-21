@@ -1,10 +1,10 @@
-name: DeepSeek cloud pilot
+name: DeepSeek cloud pilot — X09 relevance probe
 
 on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: "Type RUN to authorize the 10-request DeepSeek pilot"
+        description: "Type RUN to authorize the 10-request DeepSeek X09 relevance probe"
         required: true
         type: string
 
@@ -18,10 +18,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -40,7 +40,7 @@ jobs:
           PERSONALAB_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-          out="runs/pilot_deepseek_E10_${stamp}"
+          out="runs/pilot_deepseek_X09_${stamp}"
           python personlab/scripts/run_experiment.py \
             --conditions personlab/configs/conditions.json \
             --tasks personlab/data/tasks.json \
@@ -50,10 +50,10 @@ jobs:
             --confirm-live \
             --max-calls 10 \
             --condition-ids G2,G3 \
-            --task-ids E10 \
+            --task-ids X09 \
             --model deepseek-flash \
             --temperature 0.2 \
-            --max-output-tokens 384 \
+            --max-output-tokens 640 \
             --max-retries 0
           echo "PILOT_OUTPUT=$out" >> "$GITHUB_ENV"
 
@@ -61,7 +61,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: deepseek-pilot-records
+          name: deepseek-x09-relevance-records
           path: runs/pilot_deepseek_E10_*/
           if-no-files-found: warn
           retention-days: 7
