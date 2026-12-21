@@ -2,7 +2,7 @@
 
 **核验对象：** `manuscript/DragonGirl_Science_v1.5.md`  
 **自动核验：** GitHub Actions run [50736721066](https://github.com/Kanonana/GPT-DragonGirl-Research/actions/runs/50736721066)  
-**结果：** <badge>not used</badge>（CI job completed: success）  
+**结果：** CI job completed successfully.  
 **核验范围：** 结构、编号、公式示例算术、Token 汇总和成本估算。
 
 ## 1. 自动化结果
