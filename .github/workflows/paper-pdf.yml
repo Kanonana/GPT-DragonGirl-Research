@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: 安装排版工具
         run: |
           sudo apt-get update
@@ -24,6 +26,11 @@ jobs:
           pdfinfo build/DragonGirl_Science_v2.1.pdf
           pdftotext build/DragonGirl_Science_v2.1.pdf build/paper.txt
           test -s build/paper.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DragonGirl-Science-v2.1-PDF
+          path: build/DragonGirl_Science_v2.1.pdf
+
       - name: 将正式 PDF 提交到仓库
         run: |
           mkdir -p manuscript
@@ -33,9 +40,11 @@ jobs:
           git add manuscript/DragonGirl_Science_v2.1.pdf
           if ! git diff --cached --quiet; then
             git commit -m "paper: publish formatted v2.1 PDF"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git diff --quiet HEAD^ origin/main -- manuscript/DragonGirl_Science_v2.1.md scripts/build_pdf.py .github/workflows/paper-pdf.yml || { echo "Build inputs changed; refusing to publish stale PDF"; exit 1; }
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
           fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DragonGirl-Science-v2.1-PDF
-          path: build/DragonGirl_Science_v2.1.pdf
