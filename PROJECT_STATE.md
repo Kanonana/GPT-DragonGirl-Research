@@ -13,8 +13,8 @@
 
 - **状态更新时间：** 2026-12-21
 - **核对分支：** main
-- **核对时最新提交：** `4430d91d2e1e0f01e5e52c3540c8883e2b7c396b`
-- **最新提交说明：** `paper: expand competing interests with research safeguards and tsundere voice`
+- **核对时最新提交：** `3cb8a0138a387eff75d7e065c210053465b563b9`
+- **最新提交说明：** `paper: condense competing interests statement`
 - **当前论文基线：** `manuscript/DragonGirl_Science_v2.1.md`
 - **论文状态：** 学术戏仿研究 Markdown 内容终稿；尚未制作或验收 Word/PDF。
 
