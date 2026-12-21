@@ -16,11 +16,11 @@ jobs:
       - name: 安装排版工具
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-lang-chinese texlive-latex-extra fonts-noto-cjk graphviz python3-matplotlib poppler-utils
+          sudo apt-get install -y pandoc texlive-xetex texlive-lang-chinese texlive-latex-extra fonts-noto-cjk fonts-texgyre graphviz python3-matplotlib poppler-utils
       - name: 生成图表和 PDF
         run: |
           /usr/bin/python3 scripts/build_pdf.py
-          pandoc build/paper.md -f markdown+tex_math_dollars+raw_tex -o build/DragonGirl_Science_v2.1.pdf --pdf-engine=xelatex -V CJKmainfont='Noto Serif CJK SC' -V mainfont='Latin Modern Roman' -V geometry:margin=23mm -V papersize=a4 -V fontsize=11pt -V colorlinks=true -V documentclass=article -H build/layout.tex
+          pandoc build/paper.md -f markdown+tex_math_dollars+raw_tex -o build/DragonGirl_Science_v2.1.pdf --pdf-engine=xelatex -V geometry:margin=23mm -V papersize=a4 -V fontsize=11pt -V colorlinks=true -V documentclass=article -H build/layout.tex
           pdfinfo build/DragonGirl_Science_v2.1.pdf
           pdftotext build/DragonGirl_Science_v2.1.pdf build/paper.txt
           test -s build/paper.txt
