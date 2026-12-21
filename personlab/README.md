@@ -6,7 +6,7 @@ PersonaLab is a reproducible experiment harness for the GPT-DragonGirl-Research 
 
 - Loads versioned experiment conditions and task cases from JSON.
 - Runs a deterministic **dry-run simulator** to validate the pipeline without calling an LLM or consuming API credits.
-- Includes a separately gated OpenAI-compatible live provider and bounded multi-turn experiment runner; no live empirical run has yet been executed.
+- Includes a separately gated DeepSeek-compatible live provider and bounded multi-turn experiment runner; the first 10-request DeepSeek pilot has completed (see `../docs/pilot1_deepseek_audit.md`).
 - Writes one JSONL record per run and a CSV summary.
 - Keeps model/provider integration separate from experiment orchestration.
 
@@ -177,7 +177,7 @@ The script averages valid rater scores within each conversation, pairs condition
 
 ## DeepSeek low-cost pilot (Windows PowerShell)
 
-The repository now targets DeepSeek Flash for the first empirical smoke test. It defaults to non-thinking mode, temperature 0.2, a 384-token output cap, and zero automatic retries. No API key is stored in the repository.
+The repository now targets DeepSeek Flash for the first empirical smoke test. It defaults to non-thinking mode, temperature 0.2, a 640-token output cap, and zero automatic retries. No API key is stored in the repository.
 
 From the repository root, run:
 
@@ -185,6 +185,6 @@ From the repository root, run:
 .\personlab\scripts\run_deepseek_pilot.ps1
 ```
 
-The script asks for explicit confirmation, then securely prompts for the API key (hidden input). It makes exactly 10 planned requests: G2 and G3 on E10, five turns each. Output is written to a timestamped folder under `runs/`. The API key is removed from the process environment at the end. Do not paste the key into chat or commit it.
+The script asks for explicit confirmation, then securely prompts for the API key (hidden input). The initial run made exactly 10 requests: G2 and G3 on E10, five turns each. The next staged workflow is configured for X09 (also 10 requests) and requires a separate manual launch. Output is written to a timestamped folder under `runs/`. The API key is removed from the process environment at the end. Do not paste the key into chat or commit it.
 
-This first pilot only checks the structured-context retention mechanism after a scripted explicit state update. It does **not** test automatic memory extraction, human-like memory, user satisfaction, or population-level performance. Review the outputs and token usage before authorizing any larger run.
+The completed E10 pilot is documented in `../docs/pilot1_deepseek_audit.md`. It checks structured-context retention after a scripted explicit state update. It does **not** test automatic memory extraction, human-like memory, user satisfaction, or population-level performance. The next X09 run probes irrelevant-memory intrusion and is not launched automatically. Review the outputs and token usage before authorizing any larger run.
