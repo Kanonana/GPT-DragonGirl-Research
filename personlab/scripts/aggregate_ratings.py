@@ -56,6 +56,7 @@ def aggregate(path: str) -> dict:
             metadata[key] = {k: row[k] for k in ("condition_id", "task_id", "construct")}
     groups = defaultdict(list)
     agreement = defaultdict(lambda: {"a": [], "b": [], "complete_pairs": 0})
+    agreement_skipped = 0
     for key, raters in ratings.items():
         meta = metadata[key]
         valid = [score for score in raters.values() if score is not None]
@@ -63,13 +64,15 @@ def aggregate(path: str) -> dict:
             groups[(meta["condition_id"], meta["task_id"], meta["construct"])].extend(valid)
         valid_raters = sorted((r, s) for r, s in raters.items() if s is not None)
         if len(valid_raters) == 2:
-            pair = (meta["condition_id"], meta["task_id"], meta["construct"])
+            pair = (meta["condition_id"], meta["task_id"], meta["construct"], valid_raters[0][0], valid_raters[1][0])
             agreement[pair]["a"].append(valid_raters[0][1])
             agreement[pair]["b"].append(valid_raters[1][1])
             agreement[pair]["complete_pairs"] += 1
+        elif len(valid_raters) > 2:
+            agreement_skipped += 1
     summary = []
     for (condition, task, construct), scores in sorted(groups.items()):
-        pair = agreement[(condition, task, construct)]
+        pair_counts = [v["complete_pairs"] for k, v in agreement.items() if k[:3] == (condition, task, construct)]
         summary.append({
             "condition_id": condition,
             "task_id": task,
@@ -77,7 +80,15 @@ def aggregate(path: str) -> dict:
             "n_ratings": len(scores),
             "mean_score": sum(scores) / len(scores),
             "median_score": sorted(scores)[len(scores) // 2] if len(scores) % 2 else (sorted(scores)[len(scores)//2 - 1] + sorted(scores)[len(scores)//2]) / 2,
-            "two_rater_complete_pairs": pair["complete_pairs"],
+            "two_rater_complete_pairs": sum(pair_counts),
+            "rater_pair_count": sum(1 for k in agreement if k[:3] == (condition, task, construct))
+        })
+    pair_summaries = []
+    for (condition, task, construct, rater_a, rater_b), pair in sorted(agreement.items()):
+        pair_summaries.append({
+            "condition_id": condition, "task_id": task, "construct": construct,
+            "rater_a": rater_a, "rater_b": rater_b,
+            "complete_pairs": pair["complete_pairs"],
             "quadratic_weighted_kappa": quadratic_weighted_kappa(pair["a"], pair["b"]) if pair["complete_pairs"] >= 2 else None
         })
     return {
@@ -85,9 +96,11 @@ def aggregate(path: str) -> dict:
         "rating_rows": sum(len(v) for v in ratings.values()),
         "unit": "record_id x construct",
         "summary": summary,
+        "inter_rater_agreement_by_rater_pair": pair_summaries,
+        "records_with_more_than_two_valid_raters_kappa_skipped": agreement_skipped,
         "limitations": [
-            "Kappa is reported only for constructs with at least two complete two-rater pairs.",
-            "With exactly two raters, quadratic weighted Cohen kappa is used; it is not a substitute for study design or rater training.",
+            "Kappa is reported separately for each fixed rater pair and only with at least two complete record pairs.",
+            "With exactly two raters per record, quadratic weighted Cohen kappa is used; records with more than two valid raters are excluded from this pairwise kappa calculation rather than arbitrarily selecting raters.",
             "Do not treat turns from the same conversation as independent observations.",
             "This script aggregates scores; it does not establish validity of the rubric."
         ]
